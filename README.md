@@ -25,6 +25,41 @@ build.py          Generates the static site into public/
 public/           Built site, ready to host (committed so it can be served directly)
 ```
 
+## Adding screenshots and videos
+
+Pages without screenshots or a video show dashed "coming soon" placeholders.
+
+**Screenshots:** copy the images (WebP, PNG or JPG) into `assets/screens/<slug>/`, then list them in
+that product's `shots` in `content.py`:
+
+```python
+"shots": [
+    ("pos.webp", ("Point of sale", "پوائنٹ آف سیل")),
+    ("kitchen.webp", ("Kitchen display", "کچن ڈسپلے")),
+],
+```
+
+The first screenshot also replaces the sample dashboard in the page header.
+Use `"shots_kind": "desktop"` for wide screens and `"phone"` for mobile screens.
+
+**Video:** either put an MP4 in `assets/video/` or use a YouTube video:
+
+```python
+"video": {"file": "assets/video/restauranterp.mp4", "poster": "assets/video/restauranterp.jpg"},
+# or
+"video": {"youtube": "VIDEO_ID"},
+```
+
+| Page | Screenshot folder | Has screenshots |
+|---|---|---|
+| TradeFlowERP | `assets/screens/tradeflowerp/` | yes (12) |
+| RestaurantERP | `assets/screens/restauranterp/` | not yet |
+| EduFlowERP | `assets/screens/eduflowerp/` | yes (10) |
+| Cyber Coins Adventure | `assets/screens/cyber-coins-adventure/` | not yet |
+| Bat Force Strikes | `assets/screens/bat-force-strikes/` | not yet |
+
+No page has a video yet. Run `python3 build.py` after any change.
+
 ## Build
 
 ```bash
@@ -40,5 +75,7 @@ Open `public/index.html` in a browser to preview.
 ## Not done yet
 
 - Forms are previews only; connect them to email/WhatsApp before going live.
-- Dashboard figures on product pages are sample data and are labelled as such.
+- RestaurantERP, the two games and every video still use placeholders (see above).
+- MedFlowERP shows only a coming-soon page until its product details are available.
+- The dashboard in the RestaurantERP header is sample data and is labelled as such.
 - The logo in `assets/img/` is a placeholder until the final brand logo is provided.

@@ -256,10 +256,51 @@ def hero_visual(pg, p):
     return f'<figure class="{cls}"><img src="{src}" alt="{html.escape(p["name"] + " " + cap[0])}" loading="eager"></figure>'
 
 
+PLAY = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>'
+PIC = svg_icon("design")
+
+
+def video_block(pg, p, r="../"):
+    v = p.get("video")
+    if v and v.get("file"):
+        poster = f' poster="{r}{v["poster"]}"' if v.get("poster") else ""
+        media = f'<video controls preload="metadata" playsinline{poster}><source src="{r}{v["file"]}" type="video/mp4"></video>'
+    elif v and v.get("youtube"):
+        media = (f'<iframe src="https://www.youtube-nocookie.com/embed/{v["youtube"]}" title="{html.escape(p["name"])} video" '
+                 'loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>')
+    else:
+        media = (f'<div class="ph ph-video"><span class="ph-icon">{PLAY}</span>'
+                 f'{pg.s("ph.video", ("Video coming soon", "ویڈیو جلد آ رہی ہے"), tag="b")}'
+                 f'{pg.s("ph.video.sub", ("A walkthrough of the product will appear here.", "یہاں پروڈکٹ کی تفصیلی ویڈیو دکھائی جائے گی۔"), tag="small")}</div>')
+    return f'''<section id="video">
+  <div class="wrap">
+    <div class="sec-head">
+      {pg.s("v.eyebrow", ("Video", "ویڈیو"), cls="eyebrow")}
+      {pg.s("v.title", ("See it in action.", "اسے چلتا ہوا دیکھیں۔"), tag="h2")}
+    </div>
+    <div class="video-frame">{media}</div>
+  </div>
+</section>'''
+
+
 def gallery(pg, p):
     shots = p.get("shots")
-    if not shots:
+    if shots is None:
         return ""
+    if not shots:
+        n = 6 if p.get("shots_kind") == "desktop" else 5
+        tile = (f'<figure><div class="ph"><span class="ph-icon">{PIC}</span>'
+                f'{pg.s("ph.shot", ("Screenshot coming soon", "اسکرین شاٹ جلد آ رہا ہے"), tag="b")}</div></figure>')
+        return f'''<section class="band-soft" id="screens">
+  <div class="wrap">
+    <div class="sec-head">
+      {pg.s("sh.eyebrow", ("Screens", "اسکرینز"), cls="eyebrow")}
+      {pg.s("sh.title2", ("Screens from the app.", "ایپ کی اسکرینز۔"), tag="h2")}
+      {pg.s("sh.sub2", ("Screenshots are on their way.", "اسکرین شاٹس جلد شامل کیے جائیں گے۔"), tag="p")}
+    </div>
+    <div class="shots shots-{p.get("shots_kind", "desktop")}">{tile * n}</div>
+  </div>
+</section>'''
     figs = "".join(
         f'<figure><a href="../assets/screens/{p["slug"]}/{f}" target="_blank" rel="noopener"><img src="../assets/screens/{p["slug"]}/{f}" alt="{html.escape(cap[0])}" loading="lazy"></a>{pg.s(f"shot{i}", cap, tag="figcaption")}</figure>'
         for i, (f, cap) in enumerate(shots, 1))
@@ -338,6 +379,7 @@ def product_page(p):
         modules(pg, p["modules"], "m", ("Modules", "ماڈیولز"), p["mods_title"],
                 ("Taken from the product itself: each item below is built and working.",
                  "یہ سب پروڈکٹ سے لیا گیا ہے: نیچے دی گئی ہر سہولت بنی ہوئی اور کام کر رہی ہے۔")),
+        video_block(pg, p),
         gallery(pg, p),
         who_block(pg, p["who"], p["who_title"]),
         contact_block(pg, p["name"]),
@@ -448,6 +490,8 @@ def game_page(g, art):
         modules(pg, g["features"], "gf", ("Gameplay", "گیم پلے"), g["feat_title"],
                 ("Built by the TechFlow Minds game team with the Godot engine.",
                  "ٹیک فلو مائنڈز کی گیم ٹیم نے گوڈو انجن سے بنایا۔")),
+        video_block(pg, g),
+        gallery(pg, g),
         contact,
     ])
     return layout("../", f'{g["name"]} | {SITE}', g["lede"][0], body, pg.ur, f'pa-{g["key"]}')

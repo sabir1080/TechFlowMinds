@@ -328,3 +328,16 @@ html[dir="rtl"] .ideaflow b{font-family:var(--f-urdu)}
 .soon-mark{display:grid;place-items:center;min-height:240px}
 .soon-mark .ico{width:150px;height:150px;border-radius:40px;background:rgba(255,154,168,.12);color:#FF9AA8;box-shadow:0 0 0 18px rgba(255,154,168,.05),0 0 0 40px rgba(255,154,168,.03)}
 .soon-mark .ico svg{width:72px;height:72px}
+
+/* Placeholders for screenshots and videos that are still to come */
+.ph{display:grid;place-items:center;align-content:center;gap:8px;text-align:center;padding:18px;border:2px dashed color-mix(in srgb,var(--pa,var(--accent)) 40%,var(--line));border-radius:12px;background:color-mix(in srgb,var(--pa,var(--accent)) 5%,var(--surface));color:var(--muted);aspect-ratio:16/9}
+.shots-phone .ph{aspect-ratio:585/996}
+.ph b{font-weight:700;color:var(--ink);font-size:14.5px}
+.ph small{font-size:13.5px}
+.ph-icon{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--pa,var(--accent)) 14%,transparent);color:var(--pa,var(--accent))}
+.ph-icon svg{width:22px;height:22px}
+.video-frame{max-width:960px;border-radius:18px;overflow:hidden;background:var(--surface);box-shadow:0 30px 70px -40px rgba(0,0,0,.5)}
+.video-frame video,.video-frame iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:#000}
+.video-frame .ph{border-radius:18px;padding:32px}
+.ph-video .ph-icon{width:72px;height:72px}
+.ph-video .ph-icon svg{width:30px;height:30px}

@@ -1,5 +1,10 @@
 """Site content for TechFlow Minds. Every string is an (English, Urdu) pair.
 
+Screenshots: put image files in assets/screens/<slug>/ and list them in "shots" as
+("file.webp", ("English caption", "Urdu caption")). An empty list shows placeholders.
+Video: set "video" to {"file": "assets/video/<slug>.mp4"} (optionally "poster") or
+{"youtube": "<video id>"}. None shows a "video coming soon" placeholder.
+
 Edit text here, then run `python3 build.py`. Product features are taken from each product's own repository (see the source comments).
 Screenshots are real; the RestaurantERP dashboard preview uses sample data and says so.
 """
@@ -33,7 +38,7 @@ PRODUCTS = [
     # Source: sabir1080/tradeflow-erp-saas README (features implemented in code) and the
     # screenshots from sabir1080/TradeFlow-website.
     {
-        "key": "trade", "slug": "tradeflowerp", "name": "TradeFlowERP", "status": "live",
+        "key": "trade", "video": None, "slug": "tradeflowerp", "name": "TradeFlowERP", "status": "live",
         "tag": ("Retail & trading", "ریٹیل اور تجارت"),
         "title": ("Stock, sales and accounts, posted to one ledger.", "اسٹاک، سیل اور اکاؤنٹس، سب ایک ہی لیجر میں۔"),
         "lede": ("TradeFlowERP runs inventory across warehouses, a counter POS, purchasing, customers and suppliers, and full double-entry accounting. Every posted document writes a journal entry, so your financial statements always match your stock and sales.",
@@ -77,7 +82,7 @@ PRODUCTS = [
     },
     # Source: sabir1080/RestaurantERP README phases 1-10 (all marked done) and docs/USER_GUIDE.md.
     {
-        "key": "rest", "slug": "restauranterp", "name": "RestaurantERP", "status": "live",
+        "key": "rest", "video": None, "slug": "restauranterp", "name": "RestaurantERP", "status": "live",
         "tag": ("Restaurants & food businesses", "ریسٹورنٹ اور فوڈ بزنس"),
         "title": ("From order to kitchen to cash, in one flow.", "آرڈر سے کچن اور کیش تک، سب ایک ہی بہاؤ میں۔"),
         "lede": ("RestaurantERP is built for Pakistani restaurants: a fast POS, kitchen screens, recipe-based stock, delivery riders, live Foodpanda orders, FBR invoice registration and automatic accounts, for one branch or many. Screens work in English and Urdu.",
@@ -103,6 +108,8 @@ PRODUCTS = [
         "who_title": ("For every kind of food business.", "ہر قسم کے فوڈ بزنس کے لیے۔"),
         "who": [("Family dine-in", "فیملی ڈائن اِن"), ("Fast food", "فاسٹ فوڈ"), ("BBQ & karahi", "BBQ اور کڑاہی"), ("Dhaba", "ڈھابہ"),
                 ("Café & bakery", "کیفے اور بیکری"), ("Cloud kitchen", "کلاؤڈ کچن"), ("Buffet & banquet", "بوفے اور بینکوئٹ")],
+        "shots_kind": "desktop",
+        "shots": [],  # add files to assets/screens/restauranterp/ and list them here
         "kpis": [(("Orders today", "آج کے آرڈرز"), "318"), (("Sales today", "آج کی سیل"), "Rs 396,800"), (("Food cost", "فوڈ کاسٹ"), "31%")],
         "spark": [8, 12, 30, 52, 44, 26, 20, 34, 58, 72, 64, 40],
         "cols": [("Order", "آرڈر"), ("Type", "قسم"), ("Amount", "رقم"), ("Status", "اسٹیٹس")],
@@ -115,7 +122,7 @@ PRODUCTS = [
     },
     # Source: sabir1080/SchoolMS README (roadmap items marked done) and its manual screenshots.
     {
-        "key": "edu", "slug": "eduflowerp", "name": "EduFlowERP", "status": "live",
+        "key": "edu", "video": None, "slug": "eduflowerp", "name": "EduFlowERP", "status": "live",
         "tag": ("Schools, colleges & academies", "اسکول، کالج اور اکیڈمیز"),
         "title": ("Run your institute from any phone or laptop.", "اپنا ادارہ کسی بھی فون یا لیپ ٹاپ سے چلائیں۔"),
         "lede": ("EduFlowERP covers admissions, attendance, fees with online payment, exams and report cards, timetables, homework and staff salaries. Parents and students get their own portal, and alerts reach parents by SMS, WhatsApp or app notification.",
@@ -192,13 +199,15 @@ CUSTOM = {
 GAMES = [
     # Source: sabir1080/CyberCoinsAdventure (Godot 4.5 project, v1.0.0 Android and Windows builds).
     {
-        "key": "game1", "slug": "cyber-coins-adventure", "name": "Cyber Coins Adventure",
+        "key": "game1", "video": None, "slug": "cyber-coins-adventure", "name": "Cyber Coins Adventure",
         "status": ("Version 1.0", "ورژن 1.0"),
         "genre": ("3D platformer · Coin collecting", "3D پلیٹ فارمر · سکے جمع کریں"),
         "title": ("Collect 30 coins. Clear the level.", "30 سکے جمع کریں، لیول جیتیں۔"),
         "lede": ("Jump across floating cyber platforms, collect coins and squash the patrolling robots by landing on top of them. Touch one from the side and the run is over.",
                  "تیرتے سائبر پلیٹ فارمز پر چھلانگ لگائیں، سکے جمع کریں اور گشت کرتے روبوٹس کے اوپر کود کر انہیں کچل دیں۔ سائیڈ سے ٹکرائے تو گیم ختم۔"),
         "platforms": ["ANDROID", "WINDOWS"],
+        "shots_kind": "desktop",
+        "shots": [],  # add files to assets/screens/cyber-coins-adventure/ and list them here
         "feat_title": ("What is in version 1.0.", "ورژن 1.0 میں کیا ہے۔"),
         "features": [
             (("Three levels", "تین لیولز"), ("Collect 30 coins on each level to unlock the next one.", "ہر لیول پر 30 سکے جمع کر کے اگلا لیول کھولیں۔")),
@@ -211,13 +220,15 @@ GAMES = [
     },
     # Source: sabir1080/BatForceStrick (Godot 4.5 project; export presets for Windows, Android and Linux).
     {
-        "key": "game2", "slug": "bat-force-strikes", "name": "Bat Force Strikes",
+        "key": "game2", "video": None, "slug": "bat-force-strikes", "name": "Bat Force Strikes",
         "status": ("In development", "تیاری کے مراحل میں"),
         "genre": ("3D shooter · Action", "3D شوٹر · ایکشن"),
         "title": ("Stop the swarm at its source.", "غول کو اس کی جڑ سے روکیں۔"),
         "lede": ("Bats pour out of spawners and chase you across the arena. Shoot them down, destroy the spawners and clear each level before your health runs out.",
                  "اسپانرز سے چمگادڑیں نکل کر میدان میں آپ کا پیچھا کرتی ہیں۔ انہیں گرائیں، اسپانرز تباہ کریں اور صحت ختم ہونے سے پہلے ہر لیول صاف کریں۔"),
         "platforms": ["WINDOWS", "ANDROID", "LINUX"],
+        "shots_kind": "desktop",
+        "shots": [],  # add files to assets/screens/bat-force-strikes/ and list them here
         "feat_title": ("How a round plays.", "ایک راؤنڈ کیسے کھیلا جاتا ہے۔"),
         "features": [
             (("Bat swarms", "چمگادڑوں کے غول"), ("Bats fly straight at you, and each one takes three hits.", "چمگادڑیں سیدھی آپ کی طرف آتی ہیں، اور ہر ایک کو گرانے کے لیے تین وار چاہئیں۔")),
