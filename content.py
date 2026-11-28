@@ -200,13 +200,14 @@ GAMES = [
     # Source: sabir1080/CyberCoinsAdventure (Godot 4.5 project, v1.0.0 Android and Windows builds).
     {
         "key": "game1", "video": None, "slug": "cyber-coins-adventure", "name": "Cyber Coins Adventure",
-        "status": ("On itch.io", "itch.io پر دستیاب"),
-        "store": {"name": "itch.io", "url": "https://techworld-ss.itch.io/cyber-coins-adventure"},
+        "status": ("Free · name your own price", "مفت · جتنی چاہیں قیمت دیں"),
+        "store": {"url": "https://techworld-ss.itch.io/cyber-coins-adventure",
+                  "label": ("Play free on itch.io", "itch.io پر مفت کھیلیں")},
         "genre": ("3D platformer · Coin collecting", "3D پلیٹ فارمر · سکے جمع کریں"),
-        "title": ("Collect 30 coins. Clear the level.", "30 سکے جمع کریں، لیول جیتیں۔"),
+        "title": ("Collect, explore and conquer the Island of Coins.", "سکے جمع کریں، دریافت کریں اور سکوں کا جزیرہ فتح کریں۔"),
         "lede": ("Jump across floating cyber platforms, collect coins and squash the patrolling robots by landing on top of them. Touch one from the side and the run is over.",
                  "تیرتے سائبر پلیٹ فارمز پر چھلانگ لگائیں، سکے جمع کریں اور گشت کرتے روبوٹس کے اوپر کود کر انہیں کچل دیں۔ سائیڈ سے ٹکرائے تو گیم ختم۔"),
-        "platforms": ["ANDROID", "WINDOWS"],
+        "platforms": ["PLAY IN BROWSER", "WINDOWS · 53 MB", "ANDROID APK · 49 MB"],
         "shots_kind": "desktop",
         "shots": [],  # add files to assets/screens/cyber-coins-adventure/ and list them here
         "feat_title": ("What is in version 1.0.", "ورژن 1.0 میں کیا ہے۔"),

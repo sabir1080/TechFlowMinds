@@ -457,7 +457,7 @@ def store_button(g):
     st = g.get("store")
     if st:
         return (f'<a class="btn btn-primary" href="{st["url"]}" target="_blank" rel="noopener">'
-                f'<span data-i18n="g.get">Get it on</span>&nbsp;<span class="latin">{st["name"]}</span> <span class="arrow">→</span></a>')
+                f'<span data-i18n="g.store">{html.escape(st["label"][0])}</span> <span class="arrow">↗</span></a>')
     return '<a class="btn btn-primary" href="#contact"><span data-i18n="g.notify">Get updates</span> <span class="arrow">→</span></a>'
 
 
@@ -482,7 +482,8 @@ def game_page(g, art):
   </div>
 </section>'''
     pg.ur["g.notify"] = "اپڈیٹس حاصل کریں"
-    pg.ur["g.get"] = "حاصل کریں:"
+    if g.get("store"):
+        pg.ur["g.store"] = g["store"]["label"][1]
     contact = f'''<section id="contact">
   <div class="wrap contact-grid">
     <div class="sec-head" style="margin:0">
