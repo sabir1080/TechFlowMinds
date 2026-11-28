@@ -200,7 +200,8 @@ GAMES = [
     # Source: sabir1080/CyberCoinsAdventure (Godot 4.5 project, v1.0.0 Android and Windows builds).
     {
         "key": "game1", "video": None, "slug": "cyber-coins-adventure", "name": "Cyber Coins Adventure",
-        "status": ("Version 1.0", "ورژن 1.0"),
+        "status": ("On itch.io", "itch.io پر دستیاب"),
+        "store": {"name": "itch.io", "url": "https://techworld-ss.itch.io/cyber-coins-adventure"},
         "genre": ("3D platformer · Coin collecting", "3D پلیٹ فارمر · سکے جمع کریں"),
         "title": ("Collect 30 coins. Clear the level.", "30 سکے جمع کریں، لیول جیتیں۔"),
         "lede": ("Jump across floating cyber platforms, collect coins and squash the patrolling robots by landing on top of them. Touch one from the side and the run is over.",

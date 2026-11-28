@@ -453,6 +453,14 @@ def custom_page():
     return layout("../", f"Custom Software | {SITE}", c["lede"][0], body, pg.ur, "pa-custom")
 
 
+def store_button(g):
+    st = g.get("store")
+    if st:
+        return (f'<a class="btn btn-primary" href="{st["url"]}" target="_blank" rel="noopener">'
+                f'<span data-i18n="g.get">Get it on</span>&nbsp;<span class="latin">{st["name"]}</span> <span class="arrow">→</span></a>')
+    return '<a class="btn btn-primary" href="#contact"><span data-i18n="g.notify">Get updates</span> <span class="arrow">→</span></a>'
+
+
 def game_page(g, art):
     pg = Page()
     hero = f'''<section class="hero phero" style="padding:0">
@@ -465,7 +473,7 @@ def game_page(g, art):
       {pg.s("p.title", g["title"], tag="p", cls="ptitle")}
       {pg.s("p.lede", g["lede"], tag="p", cls="lede")}
       <div class="ctas">
-        <a class="btn btn-primary" href="#contact"><span data-i18n="g.notify">Get updates</span> <span class="arrow">→</span></a>
+        {store_button(g)}
         {pg.s("g.status", g["status"], cls="soon")}
       </div>
       <div class="plats">{"".join(f"<span>{p}</span>" for p in g["platforms"])}</div>
@@ -474,6 +482,7 @@ def game_page(g, art):
   </div>
 </section>'''
     pg.ur["g.notify"] = "اپڈیٹس حاصل کریں"
+    pg.ur["g.get"] = "حاصل کریں:"
     contact = f'''<section id="contact">
   <div class="wrap contact-grid">
     <div class="sec-head" style="margin:0">

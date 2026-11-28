@@ -341,3 +341,6 @@ html[dir="rtl"] .ideaflow b{font-family:var(--f-urdu)}
 .video-frame .ph{border-radius:18px;padding:32px}
 .ph-video .ph-icon{width:72px;height:72px}
 .ph-video .ph-icon svg{width:30px;height:30px}
+
+.game-links{display:flex;flex-wrap:wrap;gap:6px 22px}
+html[dir="rtl"] h1.latin,html[dir="rtl"] h3.latin{line-height:1.08;letter-spacing:-.02em}
