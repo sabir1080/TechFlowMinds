@@ -123,6 +123,14 @@ def layout(r, title, desc, body, ur, page_class=""):
 '''
 
 
+def reach(pg):
+    c = C.CONTACT
+    return f'''<div class="reach">
+        <div>{pg.s("c.email", ("Email", "ای میل"), tag="small")}<span class="latin sel">{c["email"]}</span></div>
+        <div>{pg.s("c.wa", ("WhatsApp", "واٹس ایپ"), tag="small")}<a class="latin" href="{c["wa_link"]}" target="_blank" rel="noopener">{c["whatsapp"]}</a></div>
+      </div>'''
+
+
 def contact_block(pg, preset):
     opts = "".join(
         f'<option{" selected" if n == preset else ""}>{html.escape(n)}</option>' for n in C.ALL_PRODUCT_NAMES
@@ -135,6 +143,7 @@ def contact_block(pg, preset):
       {pg.s("c.title", ("See it working with your own data.", "اپنے ڈیٹا کے ساتھ چلتا ہوا دیکھیں۔"), tag="h2")}
       {pg.s("c.sub", ("Tell us which product you need and we will set up a free demo.", "بتائیں کون سی پروڈکٹ چاہیے، ہم مفت ڈیمو کا انتظام کریں گے۔"), tag="p")}
       <ul class="after">{steps}</ul>
+      {reach(pg)}
     </div>
     {form_block(pg, opts)}
   </div>
@@ -237,7 +246,73 @@ def who_block(pg, items, title):
 </section>'''
 
 
+def hero_visual(pg, p):
+    shots = p.get("shots")
+    if not shots:
+        return screen(pg, p)
+    f, cap = shots[0]
+    src = f"../assets/screens/{p['slug']}/{f}"
+    cls = "phone" if p["shots_kind"] == "phone" else "shot-hero"
+    return f'<figure class="{cls}"><img src="{src}" alt="{html.escape(p["name"] + " " + cap[0])}" loading="eager"></figure>'
+
+
+def gallery(pg, p):
+    shots = p.get("shots")
+    if not shots:
+        return ""
+    figs = "".join(
+        f'<figure><a href="../assets/screens/{p["slug"]}/{f}" target="_blank" rel="noopener"><img src="../assets/screens/{p["slug"]}/{f}" alt="{html.escape(cap[0])}" loading="lazy"></a>{pg.s(f"shot{i}", cap, tag="figcaption")}</figure>'
+        for i, (f, cap) in enumerate(shots, 1))
+    return f'''<section class="band-soft" id="screens">
+  <div class="wrap">
+    <div class="sec-head">
+      {pg.s("sh.eyebrow", ("Screens", "اسکرینز"), cls="eyebrow")}
+      {pg.s("sh.title", ("Real screens from the app.", "ایپ کی اصل اسکرینز۔"), tag="h2")}
+      {pg.s("sh.sub", ("Screenshots taken from the working product. Tap any screen to open it full size.", "کام کرتی پروڈکٹ سے لیے گئے اسکرین شاٹس۔ بڑا دیکھنے کے لیے کسی بھی اسکرین پر ٹیپ کریں۔"), tag="p")}
+    </div>
+    <div class="shots shots-{p["shots_kind"]}">{figs}</div>
+  </div>
+</section>'''
+
+
+def soon_page(p):
+    pg = Page()
+    hero = f'''<section class="hero phero" style="padding:0">
+  <canvas id="flow" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div>
+      <nav class="crumb" aria-label="Breadcrumb"><a href="../index.html#products" data-i18n="nav.products">Products</a><span>/</span><span class="latin">{p["name"]}</span></nav>
+      {pg.s(f"tag.{p['key']}", p["tag"], cls="eyebrow")}
+      <h1 class="latin">{p["name"]}</h1>
+      {pg.s("p.title", p["title"], tag="p", cls="ptitle")}
+      {pg.s("p.lede", p["lede"], tag="p", cls="lede")}
+      <div class="ctas">
+        <a class="btn btn-primary" href="#contact"><span data-i18n="soon.join">Join the launch list</span> <span class="arrow">→</span></a>
+        {pg.s("st.soon", ("Coming soon", "جلد آ رہا ہے"), cls="soon")}
+      </div>
+    </div>
+    <div class="soon-mark" aria-hidden="true"><span class="ico i-{p["key"]}">{svg_icon(p["key"])}</span></div>
+  </div>
+</section>'''
+    pg.ur["soon.join"] = "لانچ لسٹ میں شامل ہوں"
+    contact = f'''<section id="contact">
+  <div class="wrap contact-grid">
+    <div class="sec-head" style="margin:0">
+      {pg.s("gc.eyebrow", ("Launch list", "لانچ لسٹ"), cls="eyebrow")}
+      {pg.s("ms.title", ("Hear first when it launches.", "لانچ کی خبر سب سے پہلے پائیں۔"), tag="h2")}
+      {pg.s("ms.sub", ("Leave your number and we will contact you with a demo when it is ready.", "اپنا نمبر دیں، تیار ہوتے ہی ہم ڈیمو کے لیے آپ سے رابطہ کریں گے۔"), tag="p")}
+      {reach(pg)}
+    </div>
+    {form_block(pg, f"<option selected>{p['name']}</option>")}
+  </div>
+</section>'''
+    body = "\n".join([hero, contact, others_block(pg, p["slug"])])
+    return layout("../", f'{p["name"]} | {SITE}', p["lede"][0], body, pg.ur, f'pa-{p["key"]}')
+
+
 def product_page(p):
+    if p.get("status") == "soon":
+        return soon_page(p)
     pg = Page()
     r = "../"
     hero = f'''<section class="hero phero" style="padding:0">
@@ -254,15 +329,16 @@ def product_page(p):
         <a class="btn btn-ghost" href="#modules" data-i18n="p.seemods">See all modules</a>
       </div>
     </div>
-    {screen(pg, p)}
+    {hero_visual(pg, p)}
   </div>
 </section>'''
     pg.ur["p.seemods"] = "تمام ماڈیولز دیکھیں"
     body = "\n".join([
         hero,
         modules(pg, p["modules"], "m", ("Modules", "ماڈیولز"), p["mods_title"],
-                ("Start with the modules you need and switch on more as you grow.",
-                 "جو ماڈیولز چاہئیں ان سے شروع کریں، کاروبار بڑھنے پر مزید شامل کریں۔")),
+                ("Taken from the product itself: each item below is built and working.",
+                 "یہ سب پروڈکٹ سے لیا گیا ہے: نیچے دی گئی ہر سہولت بنی ہوئی اور کام کر رہی ہے۔")),
+        gallery(pg, p),
         who_block(pg, p["who"], p["who_title"]),
         contact_block(pg, p["name"]),
         others_block(pg, p["slug"]),
@@ -318,6 +394,7 @@ def custom_page():
       {pg.s("c.eyebrow", ("Share your idea", "اپنا آئیڈیا بتائیں"), cls="eyebrow")}
       {pg.s("cs.ctitle", ("Tell us what you want to build.", "بتائیں آپ کیا بنانا چاہتے ہیں۔"), tag="h2")}
       {pg.s("cs.csub", ("Describe it in your own words. We reply with questions, a plan and a clear price.", "اپنے الفاظ میں بتائیں۔ ہم سوالات، ایک پلان اور واضح قیمت کے ساتھ جواب دیں گے۔"), tag="p")}
+      {reach(pg)}
     </div>
     {form_block(pg, opts, extra).replace('data-i18n="f.product">Product', 'data-i18n="f.kind">What do you need')}
   </div>
@@ -346,21 +423,22 @@ def game_page(g, art):
       {pg.s("p.title", g["title"], tag="p", cls="ptitle")}
       {pg.s("p.lede", g["lede"], tag="p", cls="lede")}
       <div class="ctas">
-        <a class="btn btn-primary" href="#contact"><span data-i18n="g.notify">Get notified at launch</span> <span class="arrow">→</span></a>
-        {pg.s("st.soon", ("Coming soon", "جلد آ رہا ہے"), cls="soon")}
+        <a class="btn btn-primary" href="#contact"><span data-i18n="g.notify">Get updates</span> <span class="arrow">→</span></a>
+        {pg.s("g.status", g["status"], cls="soon")}
       </div>
       <div class="plats">{"".join(f"<span>{p}</span>" for p in g["platforms"])}</div>
     </div>
     <div class="art-big">{art}</div>
   </div>
 </section>'''
-    pg.ur["g.notify"] = "لانچ پر اطلاع پائیں"
+    pg.ur["g.notify"] = "اپڈیٹس حاصل کریں"
     contact = f'''<section id="contact">
   <div class="wrap contact-grid">
     <div class="sec-head" style="margin:0">
       {pg.s("gc.eyebrow", ("Launch list", "لانچ لسٹ"), cls="eyebrow")}
       {pg.s("gc.title", ("Be the first to play.", "سب سے پہلے کھیلیں۔"), tag="h2")}
-      {pg.s("gc.sub", ("Leave your number and we will message you on launch day.", "اپنا نمبر دیں، لانچ کے دن ہم آپ کو پیغام بھیجیں گے۔"), tag="p")}
+      {pg.s("gc.sub", ("Leave your number and we will message you about downloads and updates.", "اپنا نمبر دیں، ڈاؤن لوڈ اور اپڈیٹس کے بارے میں ہم آپ کو پیغام بھیجیں گے۔"), tag="p")}
+      {reach(pg)}
     </div>
     {form_block(pg, f"<option selected>{g['name']}</option>")}
   </div>
@@ -368,8 +446,8 @@ def game_page(g, art):
     body = "\n".join([
         hero,
         modules(pg, g["features"], "gf", ("Gameplay", "گیم پلے"), g["feat_title"],
-                ("Built by the TechFlow Minds game team for mobile and web.",
-                 "ٹیک فلو مائنڈز کی گیم ٹیم نے موبائل اور ویب کے لیے بنایا۔")),
+                ("Built by the TechFlow Minds game team with the Godot engine.",
+                 "ٹیک فلو مائنڈز کی گیم ٹیم نے گوڈو انجن سے بنایا۔")),
         contact,
     ])
     return layout("../", f'{g["name"]} | {SITE}', g["lede"][0], body, pg.ur, f'pa-{g["key"]}')
