@@ -199,7 +199,9 @@ CUSTOM = {
 GAMES = [
     # Source: sabir1080/CyberCoinsAdventure (Godot 4.5 project, v1.0.0 Android and Windows builds).
     {
-        "key": "game1", "video": None, "slug": "cyber-coins-adventure", "name": "Cyber Coins Adventure",
+        "key": "game1",
+        "video": {"youtube": "cskWjqVL_Rk"},
+        "hero": "win-render.webp", "slug": "cyber-coins-adventure", "name": "Cyber Coins Adventure",
         "status": ("Free · name your own price", "مفت · جتنی چاہیں قیمت دیں"),
         "store": {"url": "https://techworld-ss.itch.io/cyber-coins-adventure",
                   "label": ("Play free on itch.io", "itch.io پر مفت کھیلیں")},
@@ -209,7 +211,14 @@ GAMES = [
                  "تیرتے سائبر پلیٹ فارمز پر چھلانگ لگائیں، سکے جمع کریں اور گشت کرتے روبوٹس کے اوپر کود کر انہیں کچل دیں۔ سائیڈ سے ٹکرائے تو گیم ختم۔"),
         "platforms": ["PLAY IN BROWSER", "WINDOWS · 53 MB", "ANDROID APK · 49 MB"],
         "shots_kind": "desktop",
-        "shots": [],  # add files to assets/screens/cyber-coins-adventure/ and list them here
+        "shots": [
+            ("level3-arena.webp", ("Level 3: the arena", "لیول 3: میدان")),
+            ("level2-corridor.webp", ("Level 2: the corridor", "لیول 2: راہداری")),
+            ("level2-platform.webp", ("Level 2: floating platform", "لیول 2: تیرتا پلیٹ فارم")),
+            ("level3-bridge.webp", ("Level 3: the bridge", "لیول 3: پل")),
+            ("level3-enemies.webp", ("Level 3: enemies ahead", "لیول 3: آگے دشمن")),
+            ("game-over-render.webp", ("Caught by the enemies", "دشمنوں کی پکڑ میں")),
+        ],
         "feat_title": ("What is in version 1.0.", "ورژن 1.0 میں کیا ہے۔"),
         "features": [
             (("Three levels", "تین لیولز"), ("Collect 30 coins on each level to unlock the next one.", "ہر لیول پر 30 سکے جمع کر کے اگلا لیول کھولیں۔")),

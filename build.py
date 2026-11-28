@@ -462,6 +462,8 @@ def store_button(g):
 
 
 def game_page(g, art):
+    hero_art = (f'<img src="../assets/screens/{g["slug"]}/{g["hero"]}" alt="{html.escape(g["name"])}">'
+                if g.get("hero") else art)
     pg = Page()
     hero = f'''<section class="hero phero" style="padding:0">
   <canvas id="flow" aria-hidden="true"></canvas>
@@ -478,7 +480,7 @@ def game_page(g, art):
       </div>
       <div class="plats">{"".join(f"<span>{p}</span>" for p in g["platforms"])}</div>
     </div>
-    <div class="art-big">{art}</div>
+    <div class="art-big">{hero_art}</div>
   </div>
 </section>'''
     pg.ur["g.notify"] = "اپڈیٹس حاصل کریں"
@@ -488,7 +490,7 @@ def game_page(g, art):
   <div class="wrap contact-grid">
     <div class="sec-head" style="margin:0">
       {pg.s("gc.eyebrow", ("Launch list", "لانچ لسٹ"), cls="eyebrow")}
-      {pg.s("gc.title", ("Be the first to play.", "سب سے پہلے کھیلیں۔"), tag="h2")}
+      {pg.s("gc.title", (("Hear about new levels.", "نئے لیولز کی خبر پائیں۔") if g.get("store") else ("Be the first to play.", "سب سے پہلے کھیلیں۔")), tag="h2")}
       {pg.s("gc.sub", ("Leave your number and we will message you about downloads and updates.", "اپنا نمبر دیں، ڈاؤن لوڈ اور اپڈیٹس کے بارے میں ہم آپ کو پیغام بھیجیں گے۔"), tag="p")}
       {reach(pg)}
     </div>
@@ -526,8 +528,10 @@ def main():
         (OUT / "products" / f'{p["slug"]}.html').write_text(product_page(p))
     (OUT / "products/custom-software.html").write_text(custom_page())
 
-    arts = re.findall(r'<div class="art">\s*(<svg.*?</svg>)', home, re.S)
-    for g, art in zip(C.GAMES, arts):
+    for n, g in enumerate(C.GAMES, 1):
+        # The fallback artwork is the inline SVG on the home page's card for this game (class "g<n>").
+        m = re.search(r'<article class="game g%d">.*?<div class="art">\s*(<svg.*?</svg>|<img[^>]*>)' % n, home, re.S)
+        art = m.group(1) if m else ""
         (OUT / "games" / f'{g["slug"]}.html').write_text(game_page(g, art))
     print("Built", sum(1 for _ in OUT.rglob("*.html")), "pages into", OUT)
 
