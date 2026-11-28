@@ -1,0 +1,404 @@
+#!/usr/bin/env python3
+"""Build the TechFlow Minds static site into ./public.
+
+All page content (English + Urdu) lives in content.py. Run:  python3 build.py
+"""
+import html
+import json
+import re
+import shutil
+from pathlib import Path
+
+import content as C
+
+ROOT = Path(__file__).parent
+OUT = ROOT / "public"
+SITE = "TechFlow Minds"
+
+ICONS = {
+    "trade": '<path d="M3 7h13l-3-3M21 17H8l3 3"/>',
+    "rest": '<path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 21V3c-2.5 1-4 4-4 8h4"/>',
+    "edu": '<path d="M2 9l10-5 10 5-10 5zM6 11v5c3 2.5 9 2.5 12 0v-5"/>',
+    "med": '<path d="M3 12h4l2-5 4 10 2-5h6"/>',
+    "custom": '<path d="M8 8l-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/>',
+    "idea": '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/>',
+    "design": '<rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 9v9"/>',
+    "rocket": '<path d="M5 15c-1 1-2 4-2 6 2 0 5-1 6-2M9 15l-3-3c1-4 5-9 12-9 0 7-5 11-9 12z"/><circle cx="14.5" cy="9.5" r="1.5"/>',
+}
+
+
+def svg_icon(name):
+    return ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" '
+            f'stroke-linecap="round" stroke-linejoin="round">{ICONS[name]}</svg>')
+
+
+class Page:
+    """Collects Urdu strings for one page while its HTML is generated."""
+
+    def __init__(self):
+        self.ur = dict(C.COMMON_UR)
+
+    def t(self, key, en, ur, tag="span", cls="", attrs=""):
+        self.ur[key] = ur
+        c = f' class="{cls}"' if cls else ""
+        return f'<{tag}{c}{attrs} data-i18n="{key}">{html.escape(en)}</{tag}>'
+
+    def s(self, key, pair, **kw):
+        """Shortcut for an (en, ur) tuple."""
+        return self.t(key, pair[0], pair[1], **kw)
+
+
+def cell(pg, key, v):
+    if isinstance(v, tuple):
+        return pg.s(key, v)
+    return html.escape(v)
+
+
+def header(r):
+    links = [
+        (f"{r}index.html#products", "nav.products", "Products"),
+        (f"{r}index.html#games", "nav.games", "Games"),
+        (f"{r}products/custom-software.html", "nav.custom", "Custom Software"),
+        (f"{r}index.html#why", "nav.why", "Why us"),
+        (f"{r}index.html#contact", "nav.contact", "Contact"),
+    ]
+    lis = "\n".join(f'      <li><a href="{h}" data-i18n="{k}">{t}</a></li>' for h, k, t in links)
+    return f'''<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="{r}index.html" aria-label="{SITE}">
+      <img src="{r}assets/img/logo-mark.svg" width="34" height="34" alt="">
+      <span class="latin">TechFlow <b>Minds</b></span>
+    </a>
+    <ul>
+{lis}
+    </ul>
+    <div class="nav-actions">
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" id="lang-en" data-l="en" aria-pressed="true">English</button>
+        <button type="button" id="lang-ur" data-l="ur" aria-pressed="false">اردو</button>
+      </div>
+      <a class="btn btn-primary" href="#contact" data-i18n="nav.demo">Book a demo</a>
+    </div>
+  </div>
+</header>'''
+
+
+def footer(r):
+    return f'''<footer>
+  <div class="wrap">
+    <a class="brand" href="{r}index.html"><img src="{r}assets/img/logo-mark.svg" width="28" height="28" alt=""><span class="latin">TechFlow <b>Minds</b></span></a>
+    <nav><a href="{r}index.html#products" data-i18n="nav.products">Products</a><a href="{r}index.html#games" data-i18n="nav.games">Games</a><a href="{r}products/custom-software.html" data-i18n="nav.custom">Custom Software</a><a href="{r}index.html#contact" data-i18n="nav.contact">Contact</a></nav>
+    <span data-i18n="foot">© 2026 TechFlow Minds. All rights reserved.</span>
+  </div>
+</footer>'''
+
+
+def layout(r, title, desc, body, ur, page_class=""):
+    return f'''<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{html.escape(title)}</title>
+<meta name="description" content="{html.escape(desc)}">
+<meta property="og:title" content="{html.escape(title)}">
+<meta property="og:description" content="{html.escape(desc)}">
+<meta name="theme-color" content="#071A1E">
+<link rel="icon" href="{r}assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@500&family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="{r}assets/css/style.css">
+</head>
+<body class="{page_class}">
+{header(r)}
+<main id="top">
+{body}
+</main>
+{footer(r)}
+<script type="application/json" id="i18n-ur">{json.dumps(ur, ensure_ascii=False)}</script>
+<script src="{r}assets/js/main.js"></script>
+</body>
+</html>
+'''
+
+
+def contact_block(pg, preset):
+    opts = "".join(
+        f'<option{" selected" if n == preset else ""}>{html.escape(n)}</option>' for n in C.ALL_PRODUCT_NAMES
+    )
+    steps = "".join(f'<li><b>{i}</b>{pg.s(f"c.a{i}", C.CONTACT_AFTER[i-1])}</li>' for i in (1, 2, 3))
+    return f'''<section id="contact">
+  <div class="wrap contact-grid">
+    <div class="sec-head" style="margin:0">
+      {pg.s("c.eyebrow", ("Contact", "رابطہ"), cls="eyebrow")}
+      {pg.s("c.title", ("See it working with your own data.", "اپنے ڈیٹا کے ساتھ چلتا ہوا دیکھیں۔"), tag="h2")}
+      {pg.s("c.sub", ("Tell us which product you need and we will set up a free demo.", "بتائیں کون سی پروڈکٹ چاہیے، ہم مفت ڈیمو کا انتظام کریں گے۔"), tag="p")}
+      <ul class="after">{steps}</ul>
+    </div>
+    {form_block(pg, opts)}
+  </div>
+</section>'''
+
+
+def form_block(pg, opts, extra=""):
+    return f'''<form class="js-form" novalidate>
+      <div class="f2">
+        <label for="f-name">{pg.s("f.name", ("Name", "نام"))}<input id="f-name" required autocomplete="name"></label>
+        <label for="f-phone">{pg.s("f.phone", ("Phone or WhatsApp", "فون یا واٹس ایپ"))}<input id="f-phone" required inputmode="tel" autocomplete="tel" placeholder="03xx xxxxxxx"></label>
+      </div>
+      <label for="f-product">{pg.s("f.product", ("Product", "پروڈکٹ"))}<select id="f-product">{opts}</select></label>
+      {extra}
+      <label for="f-msg">{pg.s("f.msg", ("Message", "پیغام"))}<textarea id="f-msg"></textarea></label>
+      <button class="btn btn-primary" type="submit" data-i18n="f.send">Send request</button>
+      <p class="note" hidden data-i18n="f.note">Preview only. This form will send requests once the site is live.</p>
+    </form>'''
+
+
+def others_block(pg, current):
+    cards = []
+    for p in C.PRODUCTS:
+        if p["slug"] == current:
+            continue
+        cards.append(f'''<a class="oc pa-{p["key"]}" href="{p["slug"]}.html"><span class="ico i-{p["key"]}">{svg_icon(p["key"])}</span><span><span class="nm latin">{p["name"]}</span><small>{pg.s(f"tag.{p['key']}", p["tag"])}</small></span></a>''')
+    if current != "custom-software":
+        cards.append(f'''<a class="oc" href="custom-software.html"><span class="ico i-trade">{svg_icon("custom")}</span><span><span class="nm" data-i18n="nav.custom">Custom Software</span><small>{pg.s("tag.custom", C.CUSTOM["tag"])}</small></span></a>''')
+    return f'''<section>
+  <div class="wrap">
+    <div class="sec-head">{pg.s("o.title", ("Other TechFlow products", "ٹیک فلو کی دیگر پروڈکٹس"), tag="h2")}</div>
+    <div class="others">{"".join(cards)}</div>
+  </div>
+</section>'''
+
+
+def spark(points):
+    w, h = 300, 54
+    mx, mn = max(points), min(points)
+    xs = [i * w / (len(points) - 1) for i in range(len(points))]
+    ys = [h - 6 - (v - mn) / (mx - mn or 1) * (h - 12) for v in points]
+    line = " ".join(f"{x:.1f},{y:.1f}" for x, y in zip(xs, ys))
+    return (f'<svg class="spark" viewBox="0 0 {w} {h}" preserveAspectRatio="none" aria-hidden="true">'
+            f'<polygon points="0,{h} {line} {w},{h}" fill="var(--pa-hero)" opacity=".14"/>'
+            f'<polyline points="{line}" fill="none" stroke="var(--pa-hero)" stroke-width="2" vector-effect="non-scaling-stroke"/>'
+            f'<circle cx="{xs[-1]:.1f}" cy="{ys[-1]:.1f}" r="3.5" fill="var(--pa-hero)"/></svg>')
+
+
+def screen(pg, p):
+    nav = "".join(pg.s(f"m{i}.t", m[0]) for i, m in enumerate(p["modules"][:5], 1))
+    kpis = "".join(f'<div class="kpi">{pg.s(f"k{i}", k[0], tag="small")}<b>{html.escape(k[1])}</b></div>'
+                   for i, k in enumerate(p["kpis"], 1))
+    th = "".join(pg.s(f"col{i}", c, tag="th") for i, c in enumerate(p["cols"], 1))
+    rows = []
+    for ri, row in enumerate(p["rows"], 1):
+        *cells, status = row
+        tds = "".join(f"<td>{cell(pg, f'r{ri}c{ci}', v)}</td>" for ci, v in enumerate(cells, 1))
+        kind, en, ur = status
+        tds += f'<td>{pg.t(f"st.{kind}.{en}", en, ur, cls=f"st {kind}")}</td>'
+        rows.append(f"<tr>{tds}</tr>")
+    return f'''<div class="screen" aria-label="{p["name"]} preview">
+      <div class="screen-bar"><span class="dots"><i></i><i></i><i></i></span><span class="latin">{p["name"]}</span> · {pg.s("dash", ("Dashboard", "ڈیش بورڈ"))}{pg.s("sample", ("Sample data", "نمونہ ڈیٹا"), cls="sample")}</div>
+      <div class="screen-body">
+        <div class="screen-nav">{nav}</div>
+        <div class="screen-main">
+          <div class="kpis">{kpis}</div>
+          {spark(p["spark"])}
+          <div class="tbl"><table><thead><tr>{th}</tr></thead><tbody>{"".join(rows)}</tbody></table></div>
+        </div>
+      </div>
+    </div>'''
+
+
+def modules(pg, items, key_prefix, eyebrow, title, sub):
+    cards = "".join(
+        f'<article class="mod">{pg.s(f"{key_prefix}{i}.t", m[0], tag="h3")}{pg.s(f"{key_prefix}{i}.d", m[1], tag="p")}</article>'
+        for i, m in enumerate(items, 1))
+    return f'''<section id="modules">
+  <div class="wrap">
+    <div class="sec-head">
+      {pg.s("mods.eyebrow", eyebrow, cls="eyebrow")}
+      {pg.s("mods.title", title, tag="h2")}
+      {pg.s("mods.sub", sub, tag="p")}
+    </div>
+    <div class="mods">{cards}</div>
+  </div>
+</section>'''
+
+
+def who_block(pg, items, title):
+    chips = "".join(pg.s(f"who{i}", w) for i, w in enumerate(items, 1))
+    return f'''<section class="band-soft">
+  <div class="wrap split">
+    <div class="sec-head" style="margin:0">
+      {pg.s("who.eyebrow", ("Built for", "کن کے لیے"), cls="eyebrow")}
+      {pg.s("who.title", title, tag="h2")}
+    </div>
+    <div class="who">{chips}</div>
+  </div>
+</section>'''
+
+
+def product_page(p):
+    pg = Page()
+    r = "../"
+    hero = f'''<section class="hero phero" style="padding:0">
+  <canvas id="flow" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div>
+      <nav class="crumb" aria-label="Breadcrumb"><a href="../index.html#products" data-i18n="nav.products">Products</a><span>/</span><span class="latin">{p["name"]}</span></nav>
+      {pg.s(f"tag.{p['key']}", p["tag"], cls="eyebrow")}
+      <h1 class="latin">{p["name"]}</h1>
+      {pg.s("p.title", p["title"], tag="p", cls="ptitle")}
+      {pg.s("p.lede", p["lede"], tag="p", cls="lede")}
+      <div class="ctas">
+        <a class="btn btn-primary" href="#contact"><span data-i18n="hero.cta1">Book a free demo</span> <span class="arrow">→</span></a>
+        <a class="btn btn-ghost" href="#modules" data-i18n="p.seemods">See all modules</a>
+      </div>
+    </div>
+    {screen(pg, p)}
+  </div>
+</section>'''
+    pg.ur["p.seemods"] = "تمام ماڈیولز دیکھیں"
+    body = "\n".join([
+        hero,
+        modules(pg, p["modules"], "m", ("Modules", "ماڈیولز"), p["mods_title"],
+                ("Start with the modules you need and switch on more as you grow.",
+                 "جو ماڈیولز چاہئیں ان سے شروع کریں، کاروبار بڑھنے پر مزید شامل کریں۔")),
+        who_block(pg, p["who"], p["who_title"]),
+        contact_block(pg, p["name"]),
+        others_block(pg, p["slug"]),
+    ])
+    return layout(r, f'{p["name"]} | {SITE}', p["lede"][0], body, pg.ur, f'pa-{p["key"]}')
+
+
+def custom_page():
+    c = C.CUSTOM
+    pg = Page()
+    flow = "".join(
+        f'<div><span class="ico">{svg_icon(ic)}</span><span>{pg.s(f"if{i}.t", t, tag="b")}{pg.s(f"if{i}.d", d, tag="small")}</span></div>'
+        for i, (ic, t, d) in enumerate(c["flow"], 1))
+    hero = f'''<section class="hero phero" style="padding:0">
+  <canvas id="flow" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div>
+      <nav class="crumb" aria-label="Breadcrumb"><a href="../index.html#products" data-i18n="nav.products">Products</a><span>/</span><span data-i18n="nav.custom">Custom Software</span></nav>
+      {pg.s("tag.custom", c["tag"], cls="eyebrow")}
+      <h1 data-i18n="nav.custom">Custom Software</h1>
+      {pg.s("p.title", c["title"], tag="p", cls="ptitle")}
+      {pg.s("p.lede", c["lede"], tag="p", cls="lede")}
+      <div class="ctas">
+        <a class="btn btn-primary" href="#contact"><span data-i18n="p5.cta">Share your idea</span> <span class="arrow">→</span></a>
+        <a class="btn btn-ghost" href="#modules" data-i18n="cs.what">What we build</a>
+      </div>
+    </div>
+    <div class="ideaflow">{flow}</div>
+  </div>
+</section>'''
+    pg.ur["cs.what"] = "ہم کیا بناتے ہیں"
+    steps = "".join(f'<li>{pg.s(f"s{i}.t", s[0], tag="h3")}{pg.s(f"s{i}.d", s[1], tag="p")}</li>'
+                    for i, s in enumerate(C.STEPS, 1))
+    process = f'''<section class="process">
+  <div class="wrap">
+    <div class="sec-head">
+      {pg.s("s.eyebrow", ("How it works", "طریقۂ کار"), cls="eyebrow")}
+      {pg.s("s.title", ("From your idea to a working product.", "آپ کے آئیڈیا سے مکمل پروڈکٹ تک۔"), tag="h2")}
+    </div>
+    <ol class="steps">{steps}</ol>
+  </div>
+</section>'''
+    budget = "".join(pg.s(f"b{i}", b, tag="option") for i, b in enumerate(c["budgets"], 1))
+    timeline = "".join(pg.s(f"tl{i}", b, tag="option") for i, b in enumerate(c["timelines"], 1))
+    extra = f'''<div class="f2">
+        <label for="f-budget">{pg.s("f.budget", ("Budget", "بجٹ"))}<select id="f-budget">{budget}</select></label>
+        <label for="f-time">{pg.s("f.time", ("When do you need it?", "کب تک چاہیے؟"))}<select id="f-time">{timeline}</select></label>
+      </div>'''
+    opts = "".join(pg.s(f"kind{i}", k[0], tag="option") for i, k in enumerate(c["services"], 1))
+    contact = f'''<section id="contact">
+  <div class="wrap contact-grid">
+    <div class="sec-head" style="margin:0">
+      {pg.s("c.eyebrow", ("Share your idea", "اپنا آئیڈیا بتائیں"), cls="eyebrow")}
+      {pg.s("cs.ctitle", ("Tell us what you want to build.", "بتائیں آپ کیا بنانا چاہتے ہیں۔"), tag="h2")}
+      {pg.s("cs.csub", ("Describe it in your own words. We reply with questions, a plan and a clear price.", "اپنے الفاظ میں بتائیں۔ ہم سوالات، ایک پلان اور واضح قیمت کے ساتھ جواب دیں گے۔"), tag="p")}
+    </div>
+    {form_block(pg, opts, extra).replace('data-i18n="f.product">Product', 'data-i18n="f.kind">What do you need')}
+  </div>
+</section>'''
+    pg.ur["f.kind"] = "آپ کو کیا چاہیے"
+    body = "\n".join([
+        hero,
+        modules(pg, c["services"], "sv", ("What we build", "ہم کیا بناتے ہیں"),
+                ("Software shaped around your business.", "آپ کے کاروبار کے مطابق سافٹ ویئر۔"),
+                ("Every project starts from your idea, not from a template.",
+                 "ہر پروجیکٹ آپ کے آئیڈیا سے شروع ہوتا ہے، کسی ٹیمپلیٹ سے نہیں۔")),
+        process, contact, others_block(pg, "custom-software"),
+    ])
+    return layout("../", f"Custom Software | {SITE}", c["lede"][0], body, pg.ur, "pa-custom")
+
+
+def game_page(g, art):
+    pg = Page()
+    hero = f'''<section class="hero phero" style="padding:0">
+  <canvas id="flow" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div>
+      <nav class="crumb" aria-label="Breadcrumb"><a href="../index.html#games" data-i18n="nav.games">Games</a><span>/</span><span class="latin">{g["name"]}</span></nav>
+      {pg.s("g.genre", g["genre"], cls="eyebrow")}
+      <h1 class="latin">{g["name"]}</h1>
+      {pg.s("p.title", g["title"], tag="p", cls="ptitle")}
+      {pg.s("p.lede", g["lede"], tag="p", cls="lede")}
+      <div class="ctas">
+        <a class="btn btn-primary" href="#contact"><span data-i18n="g.notify">Get notified at launch</span> <span class="arrow">→</span></a>
+        {pg.s("st.soon", ("Coming soon", "جلد آ رہا ہے"), cls="soon")}
+      </div>
+      <div class="plats">{"".join(f"<span>{p}</span>" for p in g["platforms"])}</div>
+    </div>
+    <div class="art-big">{art}</div>
+  </div>
+</section>'''
+    pg.ur["g.notify"] = "لانچ پر اطلاع پائیں"
+    contact = f'''<section id="contact">
+  <div class="wrap contact-grid">
+    <div class="sec-head" style="margin:0">
+      {pg.s("gc.eyebrow", ("Launch list", "لانچ لسٹ"), cls="eyebrow")}
+      {pg.s("gc.title", ("Be the first to play.", "سب سے پہلے کھیلیں۔"), tag="h2")}
+      {pg.s("gc.sub", ("Leave your number and we will message you on launch day.", "اپنا نمبر دیں، لانچ کے دن ہم آپ کو پیغام بھیجیں گے۔"), tag="p")}
+    </div>
+    {form_block(pg, f"<option selected>{g['name']}</option>")}
+  </div>
+</section>'''
+    body = "\n".join([
+        hero,
+        modules(pg, g["features"], "gf", ("Gameplay", "گیم پلے"), g["feat_title"],
+                ("Built by the TechFlow Minds game team for mobile and web.",
+                 "ٹیک فلو مائنڈز کی گیم ٹیم نے موبائل اور ویب کے لیے بنایا۔")),
+        contact,
+    ])
+    return layout("../", f'{g["name"]} | {SITE}', g["lede"][0], body, pg.ur, f'pa-{g["key"]}')
+
+
+def main():
+    if OUT.exists():
+        shutil.rmtree(OUT)
+    (OUT / "products").mkdir(parents=True)
+    (OUT / "games").mkdir()
+    shutil.copytree(ROOT / "assets", OUT / "assets")
+
+    home = (ROOT / "src/home.html").read_text()
+    home_ur = dict(C.COMMON_UR)
+    home_ur.update(json.loads((ROOT / "src/home.ur.json").read_text()))
+    (OUT / "index.html").write_text(layout(
+        "", f"{SITE} | ERP software, games and custom software",
+        "TechFlow Minds builds TradeFlowERP, RestaurantERP, EduFlowERP and MedFlowERP, plus games and custom software.",
+        home, home_ur))
+
+    for p in C.PRODUCTS:
+        (OUT / "products" / f'{p["slug"]}.html').write_text(product_page(p))
+    (OUT / "products/custom-software.html").write_text(custom_page())
+
+    arts = re.findall(r'<div class="art">\s*(<svg.*?</svg>)', home, re.S)
+    for g, art in zip(C.GAMES, arts):
+        (OUT / "games" / f'{g["slug"]}.html').write_text(game_page(g, art))
+    print("Built", sum(1 for _ in OUT.rglob("*.html")), "pages into", OUT)
+
+
+if __name__ == "__main__":
+    main()

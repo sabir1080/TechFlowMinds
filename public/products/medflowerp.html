@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MedFlowERP | TechFlow Minds</title>
+<meta name="description" content="MedFlowERP connects reception, doctors, lab, pharmacy and billing, so a patient&#x27;s full history is one click away.">
+<meta property="og:title" content="MedFlowERP | TechFlow Minds">
+<meta property="og:description" content="MedFlowERP connects reception, doctors, lab, pharmacy and billing, so a patient&#x27;s full history is one click away.">
+<meta name="theme-color" content="#071A1E">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@500&family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body class="pa-med">
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="TechFlow Minds">
+      <img src="../assets/img/logo-mark.svg" width="34" height="34" alt="">
+      <span class="latin">TechFlow <b>Minds</b></span>
+    </a>
+    <ul>
+      <li><a href="../index.html#products" data-i18n="nav.products">Products</a></li>
+      <li><a href="../index.html#games" data-i18n="nav.games">Games</a></li>
+      <li><a href="../products/custom-software.html" data-i18n="nav.custom">Custom Software</a></li>
+      <li><a href="../index.html#why" data-i18n="nav.why">Why us</a></li>
+      <li><a href="../index.html#contact" data-i18n="nav.contact">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" id="lang-en" data-l="en" aria-pressed="true">English</button>
+        <button type="button" id="lang-ur" data-l="ur" aria-pressed="false">اردو</button>
+      </div>
+      <a class="btn btn-primary" href="#contact" data-i18n="nav.demo">Book a demo</a>
+    </div>
+  </div>
+</header>
+<main id="top">
+<section class="hero phero" style="padding:0">
+  <canvas id="flow" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div>
+      <nav class="crumb" aria-label="Breadcrumb"><a href="../index.html#products" data-i18n="nav.products">Products</a><span>/</span><span class="latin">MedFlowERP</span></nav>
+      <span class="eyebrow" data-i18n="tag.med">Hospitals &amp; clinics</span>
+      <h1 class="latin">MedFlowERP</h1>
+      <p class="ptitle" data-i18n="p.title">Every patient, every department, one system.</p>
+      <p class="lede" data-i18n="p.lede">MedFlowERP connects reception, doctors, lab, pharmacy and billing, so a patient&#x27;s full history is one click away.</p>
+      <div class="ctas">
+        <a class="btn btn-primary" href="#contact"><span data-i18n="hero.cta1">Book a free demo</span> <span class="arrow">→</span></a>
+        <a class="btn btn-ghost" href="#modules" data-i18n="p.seemods">See all modules</a>
+      </div>
+    </div>
+    <div class="screen" aria-label="MedFlowERP preview">
+      <div class="screen-bar"><span class="dots"><i></i><i></i><i></i></span><span class="latin">MedFlowERP</span> · <span data-i18n="dash">Dashboard</span><span class="sample" data-i18n="sample">Sample data</span></div>
+      <div class="screen-body">
+        <div class="screen-nav"><span data-i18n="m1.t">OPD &amp; tokens</span><span data-i18n="m2.t">Patient records</span><span data-i18n="m3.t">IPD</span><span data-i18n="m4.t">Laboratory</span><span data-i18n="m5.t">Pharmacy</span></div>
+        <div class="screen-main">
+          <div class="kpis"><div class="kpi"><small data-i18n="k1">OPD today</small><b>186</b></div><div class="kpi"><small data-i18n="k2">Beds in use</small><b>42 / 60</b></div><div class="kpi"><small data-i18n="k3">Lab tests</small><b>97</b></div></div>
+          <svg class="spark" viewBox="0 0 300 54" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,54 0.0,48.0 27.3,34.0 54.5,20.0 81.8,10.7 109.1,6.0 136.4,15.3 163.6,24.7 190.9,18.4 218.2,12.2 245.5,16.9 272.7,26.2 300.0,32.4 300,54" fill="var(--pa-hero)" opacity=".14"/><polyline points="0.0,48.0 27.3,34.0 54.5,20.0 81.8,10.7 109.1,6.0 136.4,15.3 163.6,24.7 190.9,18.4 218.2,12.2 245.5,16.9 272.7,26.2 300.0,32.4" fill="none" stroke="var(--pa-hero)" stroke-width="2" vector-effect="non-scaling-stroke"/><circle cx="300.0" cy="32.4" r="3.5" fill="var(--pa-hero)"/></svg>
+          <div class="tbl"><table><thead><tr><th data-i18n="col1">Token</th><th data-i18n="col2">Doctor</th><th data-i18n="col3">Department</th><th data-i18n="col4">Status</th></tr></thead><tbody><tr><td>T-031</td><td>Dr. Sana Malik</td><td><span data-i18n="r1c3">Cardiology</span></td><td><span class="st warn" data-i18n="st.warn.With doctor">With doctor</span></td></tr><tr><td>T-032</td><td>Dr. Usman Ali</td><td><span data-i18n="r2c3">General</span></td><td><span class="st info" data-i18n="st.info.Waiting">Waiting</span></td></tr><tr><td>T-033</td><td>Dr. Hina Shah</td><td><span data-i18n="r3c3">Paediatrics</span></td><td><span class="st info" data-i18n="st.info.Waiting">Waiting</span></td></tr><tr><td>T-030</td><td>Dr. Sana Malik</td><td><span data-i18n="r4c3">Cardiology</span></td><td><span class="st ok" data-i18n="st.ok.Done">Done</span></td></tr></tbody></table></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="modules">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow" data-i18n="mods.eyebrow">Modules</span>
+      <h2 data-i18n="mods.title">From the front desk to discharge.</h2>
+      <p data-i18n="mods.sub">Start with the modules you need and switch on more as you grow.</p>
+    </div>
+    <div class="mods"><article class="mod"><h3 data-i18n="m1.t">OPD &amp; tokens</h3><p data-i18n="m1.d">Appointments, token queue and doctor schedules.</p></article><article class="mod"><h3 data-i18n="m2.t">Patient records</h3><p data-i18n="m2.d">History, prescriptions and visit notes in one file.</p></article><article class="mod"><h3 data-i18n="m3.t">IPD</h3><p data-i18n="m3.d">Admissions, beds, wards and discharge summaries.</p></article><article class="mod"><h3 data-i18n="m4.t">Laboratory</h3><p data-i18n="m4.d">Test orders, results entry and printed reports.</p></article><article class="mod"><h3 data-i18n="m5.t">Pharmacy</h3><p data-i18n="m5.d">Stock, expiry tracking and sales linked to prescriptions.</p></article><article class="mod"><h3 data-i18n="m6.t">Billing</h3><p data-i18n="m6.d">Consultation, lab, room and pharmacy charges on one bill.</p></article></div>
+  </div>
+</section>
+<section class="band-soft">
+  <div class="wrap split">
+    <div class="sec-head" style="margin:0">
+      <span class="eyebrow" data-i18n="who.eyebrow">Built for</span>
+      <h2 data-i18n="who.title">For healthcare providers of every size.</h2>
+    </div>
+    <div class="who"><span data-i18n="who1">Hospitals</span><span data-i18n="who2">Clinics</span><span data-i18n="who3">Diagnostic labs</span><span data-i18n="who4">Pharmacies</span></div>
+  </div>
+</section>
+<section id="contact">
+  <div class="wrap contact-grid">
+    <div class="sec-head" style="margin:0">
+      <span class="eyebrow" data-i18n="c.eyebrow">Contact</span>
+      <h2 data-i18n="c.title">See it working with your own data.</h2>
+      <p data-i18n="c.sub">Tell us which product you need and we will set up a free demo.</p>
+      <ul class="after"><li><b>1</b><span data-i18n="c.a1">We call you back within one working day.</span></li><li><b>2</b><span data-i18n="c.a2">We show you a live demo on video call or at your office.</span></li><li><b>3</b><span data-i18n="c.a3">You get a clear price before anything starts.</span></li></ul>
+    </div>
+    <form class="js-form" novalidate>
+      <div class="f2">
+        <label for="f-name"><span data-i18n="f.name">Name</span><input id="f-name" required autocomplete="name"></label>
+        <label for="f-phone"><span data-i18n="f.phone">Phone or WhatsApp</span><input id="f-phone" required inputmode="tel" autocomplete="tel" placeholder="03xx xxxxxxx"></label>
+      </div>
+      <label for="f-product"><span data-i18n="f.product">Product</span><select id="f-product"><option>TradeFlowERP</option><option>RestaurantERP</option><option>EduFlowERP</option><option selected>MedFlowERP</option><option>Custom Software</option><option>Cyber Coins Adventure</option><option>Bat Force Strikes</option></select></label>
+      
+      <label for="f-msg"><span data-i18n="f.msg">Message</span><textarea id="f-msg"></textarea></label>
+      <button class="btn btn-primary" type="submit" data-i18n="f.send">Send request</button>
+      <p class="note" hidden data-i18n="f.note">Preview only. This form will send requests once the site is live.</p>
+    </form>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="sec-head"><h2 data-i18n="o.title">Other TechFlow products</h2></div>
+    <div class="others"><a class="oc pa-trade" href="tradeflowerp.html"><span class="ico i-trade"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h13l-3-3M21 17H8l3 3"/></svg></span><span><span class="nm latin">TradeFlowERP</span><small><span data-i18n="tag.trade">Trading &amp; distribution</span></small></span></a><a class="oc pa-rest" href="restauranterp.html"><span class="ico i-rest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 21V3c-2.5 1-4 4-4 8h4"/></svg></span><span><span class="nm latin">RestaurantERP</span><small><span data-i18n="tag.rest">Restaurants &amp; cafés</span></small></span></a><a class="oc pa-edu" href="eduflowerp.html"><span class="ico i-edu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5zM6 11v5c3 2.5 9 2.5 12 0v-5"/></svg></span><span><span class="nm latin">EduFlowERP</span><small><span data-i18n="tag.edu">Schools &amp; colleges</span></small></span></a><a class="oc" href="custom-software.html"><span class="ico i-trade"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/></svg></span><span><span class="nm" data-i18n="nav.custom">Custom Software</span><small><span data-i18n="tag.custom">Any idea, built for you</span></small></span></a></div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <a class="brand" href="../index.html"><img src="../assets/img/logo-mark.svg" width="28" height="28" alt=""><span class="latin">TechFlow <b>Minds</b></span></a>
+    <nav><a href="../index.html#products" data-i18n="nav.products">Products</a><a href="../index.html#games" data-i18n="nav.games">Games</a><a href="../products/custom-software.html" data-i18n="nav.custom">Custom Software</a><a href="../index.html#contact" data-i18n="nav.contact">Contact</a></nav>
+    <span data-i18n="foot">© 2026 TechFlow Minds. All rights reserved.</span>
+  </div>
+</footer>
+<script type="application/json" id="i18n-ur">{"nav.products": "پروڈکٹس", "nav.games": "گیمز", "nav.custom": "کسٹم سافٹ ویئر", "nav.why": "ہم کیوں", "nav.contact": "رابطہ", "nav.demo": "ڈیمو بک کریں", "hero.cta1": "مفت ڈیمو بک کریں", "p5.cta": "اپنا آئیڈیا بتائیں", "f.send": "درخواست بھیجیں", "f.note": "یہ صرف پریویو ہے۔ سائٹ لائیو ہونے پر یہ فارم درخواستیں بھیجے گا۔", "foot": "© 2026 ٹیک فلو مائنڈز۔ جملہ حقوق محفوظ ہیں۔", "tag.med": "ہسپتال اور کلینک", "p.title": "ہر مریض، ہر شعبہ، ایک سسٹم۔", "p.lede": "میڈ فلو ERP ریسیپشن، ڈاکٹرز، لیب، فارمیسی اور بلنگ کو جوڑتا ہے، تاکہ مریض کی پوری ہسٹری ایک کلک پر ہو۔", "m1.t": "OPD اور ٹوکن", "m2.t": "مریض کا ریکارڈ", "m3.t": "داخلہ (IPD)", "m4.t": "لیبارٹری", "m5.t": "فارمیسی", "k1": "آج کی OPD", "k2": "زیرِ استعمال بیڈ", "k3": "لیب ٹیسٹ", "col1": "ٹوکن", "col2": "ڈاکٹر", "col3": "شعبہ", "col4": "اسٹیٹس", "r1c3": "امراضِ قلب", "st.warn.With doctor": "ڈاکٹر کے پاس", "r2c3": "جنرل", "st.info.Waiting": "انتظار میں", "r3c3": "امراضِ اطفال", "r4c3": "امراضِ قلب", "st.ok.Done": "مکمل", "dash": "ڈیش بورڈ", "sample": "نمونہ ڈیٹا", "p.seemods": "تمام ماڈیولز دیکھیں", "m1.d": "اپوائنٹمنٹس، ٹوکن کی قطار اور ڈاکٹرز کا شیڈول۔", "m2.d": "ہسٹری، نسخے اور وزٹ نوٹس ایک فائل میں۔", "m3.d": "داخلے، بیڈ، وارڈ اور ڈسچارج سمری۔", "m4.d": "ٹیسٹ آرڈر، نتائج کا اندراج اور پرنٹ رپورٹس۔", "m5.d": "اسٹاک، ایکسپائری کی نگرانی اور نسخے سے جڑی فروخت۔", "m6.t": "بلنگ", "m6.d": "مشورہ، لیب، کمرہ اور فارمیسی کے چارجز ایک بل پر۔", "mods.eyebrow": "ماڈیولز", "mods.title": "ریسیپشن سے ڈسچارج تک۔", "mods.sub": "جو ماڈیولز چاہئیں ان سے شروع کریں، کاروبار بڑھنے پر مزید شامل کریں۔", "who1": "ہسپتال", "who2": "کلینک", "who3": "تشخیصی لیبز", "who4": "فارمیسیز", "who.eyebrow": "کن کے لیے", "who.title": "ہر سائز کے طبی اداروں کے لیے۔", "c.a1": "ہم ایک کاروباری دن کے اندر آپ کو کال کریں گے۔", "c.a2": "ویڈیو کال یا آپ کے دفتر میں لائیو ڈیمو دکھائیں گے۔", "c.a3": "کام شروع ہونے سے پہلے آپ کو واضح قیمت بتائی جائے گی۔", "c.eyebrow": "رابطہ", "c.title": "اپنے ڈیٹا کے ساتھ چلتا ہوا دیکھیں۔", "c.sub": "بتائیں کون سی پروڈکٹ چاہیے، ہم مفت ڈیمو کا انتظام کریں گے۔", "f.name": "نام", "f.phone": "فون یا واٹس ایپ", "f.product": "پروڈکٹ", "f.msg": "پیغام", "tag.trade": "تجارت اور ڈسٹری بیوشن", "tag.rest": "ریسٹورنٹ اور کیفے", "tag.edu": "اسکول اور کالج", "tag.custom": "آپ کا آئیڈیا، ہماری تیاری", "o.title": "ٹیک فلو کی دیگر پروڈکٹس"}</script>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

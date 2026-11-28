@@ -1,0 +1,74 @@
+/* TechFlow Minds site script: English/Urdu toggle, hero flow animation, preview forms. */
+(function () {
+  "use strict";
+  var urEl = document.getElementById("i18n-ur");
+  var UR = urEl ? JSON.parse(urEl.textContent) : {};
+  var EN = {};
+  document.querySelectorAll("[data-i18n]").forEach(function (el) {
+    if (!(el.dataset.i18n in EN)) EN[el.dataset.i18n] = el.textContent;
+  });
+  document.querySelectorAll("[data-i18n-html]").forEach(function (el) {
+    EN[el.dataset.i18nHtml] = el.innerHTML;
+  });
+
+  function setLang(l) {
+    var d = l === "ur" ? UR : EN;
+    document.documentElement.lang = l === "ur" ? "ur" : "en";
+    document.documentElement.dir = l === "ur" ? "rtl" : "ltr";
+    document.querySelectorAll("[data-i18n]").forEach(function (el) {
+      var v = d[el.dataset.i18n]; if (v) el.textContent = v;
+    });
+    document.querySelectorAll("[data-i18n-html]").forEach(function (el) {
+      var v = d[el.dataset.i18nHtml]; if (v) el.innerHTML = v;
+    });
+    document.querySelectorAll(".lang button").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.dataset.l === l));
+    });
+    try { localStorage.setItem("tfm-lang", l); } catch (e) {}
+  }
+  document.querySelectorAll(".lang button").forEach(function (b) {
+    b.addEventListener("click", function () { setLang(b.dataset.l); });
+  });
+  var saved = "en";
+  try { saved = localStorage.getItem("tfm-lang") || "en"; } catch (e) {}
+  if (saved === "ur") setLang("ur");
+
+  /* Forms are previews until a backend (email/WhatsApp) is connected. */
+  document.querySelectorAll("form.js-form").forEach(function (f) {
+    f.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var n = f.querySelector(".note"); if (n) n.hidden = false;
+    });
+  });
+
+  /* Flow-field canvas: streamlines drifting across the hero. */
+  var c = document.getElementById("flow");
+  if (!c) return;
+  var x = c.getContext("2d");
+  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var W, H, P = [], t = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+  var warm = getComputedStyle(document.body).getPropertyValue("--flow-warm").trim() || "240,164,88";
+  function mk() { return { x: Math.random() * W, y: Math.random() * H, life: 60 + Math.random() * 160, warm: Math.random() < .12 }; }
+  function size() {
+    var r = c.getBoundingClientRect(); W = r.width; H = r.height;
+    c.width = W * dpr; c.height = H * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0);
+    x.fillStyle = "#071A1E"; x.fillRect(0, 0, W, H);
+    P = Array.from({ length: Math.round(W * H / 2600) }, mk);
+  }
+  function ang(px, py) { return Math.sin(px * .0032 + t * .0004) * 1.6 + Math.cos(py * .0045 - t * .0003) * 1.3 + Math.sin((px + py) * .0016) * .8; }
+  function step() {
+    x.fillStyle = "rgba(7,26,30,0.07)"; x.fillRect(0, 0, W, H); x.lineWidth = 1.1;
+    for (var i = 0; i < P.length; i++) {
+      var p = P[i], a = ang(p.x, p.y), nx = p.x + Math.cos(a) * 1.4 + .35, ny = p.y + Math.sin(a) * 1.4;
+      x.strokeStyle = p.warm ? "rgba(" + warm + ",0.55)" : "rgba(44,196,181,0.45)";
+      x.beginPath(); x.moveTo(p.x, p.y); x.lineTo(nx, ny); x.stroke();
+      p.x = nx; p.y = ny;
+      if (--p.life < 0 || p.x < 0 || p.x > W || p.y < 0 || p.y > H) Object.assign(p, mk());
+    }
+    t++;
+  }
+  size(); window.addEventListener("resize", size);
+  if (reduce) { for (var i = 0; i < 220; i++) step(); return; }
+  for (var j = 0; j < 120; j++) step();
+  (function loop() { step(); requestAnimationFrame(loop); })();
+})();
