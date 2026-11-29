@@ -13,8 +13,11 @@ COMMON_UR = {
     "nav.products": "پروڈکٹس", "nav.games": "گیمز", "nav.custom": "کسٹم سافٹ ویئر",
     "nav.why": "ہم کیوں", "nav.contact": "رابطہ", "nav.demo": "ڈیمو بک کریں",
     "hero.cta1": "مفت ڈیمو بک کریں", "p5.cta": "اپنا آئیڈیا بتائیں",
-    "f.send": "درخواست بھیجیں",
-    "f.note": "یہ صرف پریویو ہے۔ سائٹ لائیو ہونے پر یہ فارم درخواستیں بھیجے گا۔",
+    "f.send": "واٹس ایپ پر بھیجیں",
+    "f.note": "آپ کا پیغام واٹس ایپ میں کھل گیا ہے۔ وہاں بھیجیں دبائیں، ہم جلد جواب دیں گے۔",
+    "f.err": "براہِ کرم اپنا نام اور فون نمبر لکھیں۔",
+    "demo.btn": "لائیو ڈیمو کھولیں",
+    "demo.note": "مفت سرور پر ہے: پہلی بار کھلنے میں ایک منٹ لگ سکتا ہے۔",
     "foot": "© 2026 ٹیک فلو مائنڈز۔ جملہ حقوق محفوظ ہیں۔",
 }
 
@@ -38,7 +41,10 @@ PRODUCTS = [
     # Source: sabir1080/tradeflow-erp-saas README (features implemented in code) and the
     # screenshots from sabir1080/TradeFlow-website.
     {
-        "key": "trade", "video": None, "slug": "tradeflowerp", "name": "TradeFlowERP", "status": "live",
+        "key": "trade", "video": None,
+        # Render service "tradeflow_demo"; its README keeps the login private.
+        "demo": {"url": "https://tradeflow-demo.onrender.com/",
+                 "login": ("Ask us on WhatsApp for a demo login.", "ڈیمو لاگ اِن کے لیے واٹس ایپ پر رابطہ کریں۔")}, "slug": "tradeflowerp", "name": "TradeFlowERP", "status": "live",
         "tag": ("Retail & trading", "ریٹیل اور تجارت"),
         "title": ("Stock, sales and accounts, posted to one ledger.", "اسٹاک، سیل اور اکاؤنٹس، سب ایک ہی لیجر میں۔"),
         "lede": ("TradeFlowERP runs inventory across warehouses, a counter POS, purchasing, customers and suppliers, and full double-entry accounting. Every posted document writes a journal entry, so your financial statements always match your stock and sales.",
@@ -109,7 +115,21 @@ PRODUCTS = [
         "who": [("Family dine-in", "فیملی ڈائن اِن"), ("Fast food", "فاسٹ فوڈ"), ("BBQ & karahi", "BBQ اور کڑاہی"), ("Dhaba", "ڈھابہ"),
                 ("Café & bakery", "کیفے اور بیکری"), ("Cloud kitchen", "کلاؤڈ کچن"), ("Buffet & banquet", "بوفے اور بینکوئٹ")],
         "shots_kind": "desktop",
-        "shots": [],  # add files to assets/screens/restauranterp/ and list them here
+        # Captured from RestaurantERP running locally with its seed_demo data (demo restaurant, sample figures).
+        "shots": [
+            ("busy-hours.webp", ("Busy hours heat map", "رش کے اوقات کا ہیٹ میپ")),
+            ("pos.webp", ("POS with the table map", "ٹیبل میپ کے ساتھ POS")),
+            ("menu.webp", ("Menu with deals and prices", "ڈیلز اور قیمتوں کے ساتھ مینیو")),
+            ("inventory.webp", ("Inventory and expiry", "انوینٹری اور ایکسپائری")),
+            ("daily-sales.webp", ("Daily sales report", "روزانہ سیل رپورٹ")),
+            ("item-sales.webp", ("Item sales report", "آئٹم سیل رپورٹ")),
+            ("food-cost.webp", ("Food cost vs sales", "فوڈ کاسٹ بمقابلہ سیل")),
+            ("payment-methods.webp", ("Payment methods", "ادائیگی کے طریقے")),
+            ("accounting.webp", ("Accounts overview", "اکاؤنٹس کا جائزہ")),
+            ("purchasing.webp", ("Vendor payables", "وینڈر واجبات")),
+            ("banquet-deg-orders.webp", ("Banquet and deg orders", "بینکوئٹ اور دیگ آرڈرز")),
+            ("staff-payroll.webp", ("Staff and payroll", "اسٹاف اور پے رول")),
+        ],
         "kpis": [(("Orders today", "آج کے آرڈرز"), "318"), (("Sales today", "آج کی سیل"), "Rs 396,800"), (("Food cost", "فوڈ کاسٹ"), "31%")],
         "spark": [8, 12, 30, 52, 44, 26, 20, 34, 58, 72, 64, 40],
         "cols": [("Order", "آرڈر"), ("Type", "قسم"), ("Amount", "رقم"), ("Status", "اسٹیٹس")],
@@ -122,7 +142,11 @@ PRODUCTS = [
     },
     # Source: sabir1080/SchoolMS README (roadmap items marked done) and its manual screenshots.
     {
-        "key": "edu", "video": None, "slug": "eduflowerp", "name": "EduFlowERP", "status": "live",
+        "key": "edu", "video": None,
+        # Render static site "schoolms-web"; demo institute from SchoolMS seed_demo.
+        "demo": {"url": "https://schoolms-web-vzpe.onrender.com/login/?code=demo",
+                 "login": ("Demo login: institute code demo, username admin, password demo1234.",
+                           "ڈیمو لاگ اِن: انسٹی ٹیوٹ کوڈ demo، یوزر نیم admin، پاس ورڈ demo1234۔")}, "slug": "eduflowerp", "name": "EduFlowERP", "status": "live",
         "tag": ("Schools, colleges & academies", "اسکول، کالج اور اکیڈمیز"),
         "title": ("Run your institute from any phone or laptop.", "اپنا ادارہ کسی بھی فون یا لیپ ٹاپ سے چلائیں۔"),
         "lede": ("EduFlowERP covers admissions, attendance, fees with online payment, exams and report cards, timetables, homework and staff salaries. Parents and students get their own portal, and alerts reach parents by SMS, WhatsApp or app notification.",

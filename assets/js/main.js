@@ -33,11 +33,31 @@
   try { saved = localStorage.getItem("tfm-lang") || "en"; } catch (e) {}
   if (saved === "ur") setLang("ur");
 
-  /* Forms are previews until a backend (email/WhatsApp) is connected. */
+  /* The site is static, so a form sends its request as a pre-filled WhatsApp message. */
+  var WA = "923453231545";
   document.querySelectorAll("form.js-form").forEach(function (f) {
     f.addEventListener("submit", function (e) {
       e.preventDefault();
+      var lines = [];
+      f.querySelectorAll("label").forEach(function (lab) {
+        var field = lab.querySelector("input, select, textarea");
+        var name = lab.querySelector("[data-i18n]");
+        if (!field || !name || !field.value.trim()) return;
+        var v = field.tagName === "SELECT" ? field.options[field.selectedIndex].text : field.value.trim();
+        lines.push(name.textContent.trim() + ": " + v);
+      });
+      var name = f.querySelector("#f-name"), phone = f.querySelector("#f-phone");
+      var bad = [name, phone].filter(function (x) { return x && !x.value.trim(); });
+      var err = f.querySelector(".form-error");
+      if (bad.length) { if (err) err.hidden = false; bad[0].focus(); return; }
+      if (err) err.hidden = true;
+      var text = "TechFlow Minds website\n" + lines.join("\n");
+      var url = "https://wa.me/" + WA + "?text=" + encodeURIComponent(text);
       var n = f.querySelector(".note"); if (n) n.hidden = false;
+      // Without the "noopener" feature window.open returns the new tab, so a blocked popup
+      // can be told apart from an opened one; the opener link is cut by hand.
+      var w = window.open(url, "_blank");
+      if (w) { try { w.opener = null; } catch (x) {} } else { window.location.href = url; }
     });
   });
 

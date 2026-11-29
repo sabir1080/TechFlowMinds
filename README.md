@@ -53,12 +53,12 @@ Use `"shots_kind": "desktop"` for wide screens and `"phone"` for mobile screens.
 | Page | Screenshot folder | Has screenshots |
 |---|---|---|
 | TradeFlowERP | `assets/screens/tradeflowerp/` | yes (12) |
-| RestaurantERP | `assets/screens/restauranterp/` | not yet |
+| RestaurantERP | `assets/screens/restauranterp/` | yes (12, from the demo data) |
 | EduFlowERP | `assets/screens/eduflowerp/` | yes (10) |
-| Cyber Coins Adventure | `assets/screens/cyber-coins-adventure/` | not yet |
+| Cyber Coins Adventure | `assets/screens/cyber-coins-adventure/` | yes (6) |
 | Bat Force Strikes | `assets/screens/bat-force-strikes/` | not yet |
 
-No page has a video yet. Run `python3 build.py` after any change.
+Cyber Coins Adventure has its YouTube trailer; the other pages still show the video placeholder. Run `python3 build.py` after any change.
 
 ## Build
 
@@ -70,12 +70,14 @@ Open `public/index.html` in a browser to preview.
 
 ## Deploy
 
+Live on Render as the static site `techflowminds` (https://techflowminds.onrender.com), publish directory `public`, auto-deploy from `main`.
+
+
 `public/` is a plain static site. Host it on Render (Static Site, publish directory `public`), Netlify, Vercel or GitHub Pages.
 
 ## Not done yet
 
-- Forms are previews only; connect them to email/WhatsApp before going live.
-- RestaurantERP, the two games and every video still use placeholders (see above).
+- Forms open WhatsApp (+92 345 3231545) with the visitor's message filled in; the site has no backend.
+- Bat Force Strikes screenshots and most videos still use placeholders (see above).
 - MedFlowERP shows only a coming-soon page until its product details are available.
-- The dashboard in the RestaurantERP header is sample data and is labelled as such.
 - The logo in `assets/img/` is a placeholder until the final brand logo is provided.

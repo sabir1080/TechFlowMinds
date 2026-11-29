@@ -345,3 +345,8 @@ html[dir="rtl"] .ideaflow b{font-family:var(--f-urdu)}
 .game-links{display:flex;flex-wrap:wrap;gap:6px 22px}
 html[dir="rtl"] h1.latin,html[dir="rtl"] h3.latin{line-height:1.08;letter-spacing:-.02em}
 .game .art img,.art-big img{display:block;width:100%;height:100%;object-fit:cover;background:#05060c}
+.form-error{color:#C2364F;font-weight:600;font-size:14px}
+.demo-line{display:grid;gap:4px;margin-top:22px;padding:14px 16px;border:1px solid var(--hero-line);border-radius:14px;background:rgba(255,255,255,.03);max-width:56ch}
+.demo-line a{color:var(--pa-hero);font-weight:700;text-decoration:none}
+.demo-line a:hover{text-decoration:underline}
+.demo-line small{color:var(--hero-muted);font-size:13px}

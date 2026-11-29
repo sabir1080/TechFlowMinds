@@ -159,8 +159,9 @@ def form_block(pg, opts, extra=""):
       <label for="f-product">{pg.s("f.product", ("Product", "پروڈکٹ"))}<select id="f-product">{opts}</select></label>
       {extra}
       <label for="f-msg">{pg.s("f.msg", ("Message", "پیغام"))}<textarea id="f-msg"></textarea></label>
-      <button class="btn btn-primary" type="submit" data-i18n="f.send">Send request</button>
-      <p class="note" hidden data-i18n="f.note">Preview only. This form will send requests once the site is live.</p>
+      <p class="form-error" hidden data-i18n="f.err">Please enter your name and phone number.</p>
+      <button class="btn btn-primary" type="submit" data-i18n="f.send">Send on WhatsApp</button>
+      <p class="note" hidden data-i18n="f.note">WhatsApp opened with your message. Press send there and we will reply soon.</p>
     </form>'''
 
 
@@ -244,6 +245,16 @@ def who_block(pg, items, title):
     <div class="who">{chips}</div>
   </div>
 </section>'''
+
+
+def demo_line(pg, p):
+    d = p.get("demo")
+    if not d:
+        return ""
+    return (f'<div class="demo-line"><a href="{d["url"]}" target="_blank" rel="noopener">'
+            f'<span data-i18n="demo.btn">Open the live demo</span> <span class="arrow">↗</span></a>'
+            f'{pg.s("demo.login", d["login"], tag="small")}'
+            f'<small data-i18n="demo.note">Runs on a free server: the first visit can take about a minute.</small></div>')
 
 
 def hero_visual(pg, p):
@@ -369,6 +380,7 @@ def product_page(p):
         <a class="btn btn-primary" href="#contact"><span data-i18n="hero.cta1">Book a free demo</span> <span class="arrow">→</span></a>
         <a class="btn btn-ghost" href="#modules" data-i18n="p.seemods">See all modules</a>
       </div>
+      {demo_line(pg, p)}
     </div>
     {hero_visual(pg, p)}
   </div>
