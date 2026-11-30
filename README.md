@@ -70,7 +70,7 @@ Open `public/index.html` in a browser to preview.
 
 ## Deploy
 
-Live on Render as the static site `techflowminds` (https://techflowminds.onrender.com), publish directory `public`, auto-deploy from `main`.
+Live at **https://techflowminds.com** (`www.techflowminds.com` redirects to it). Hosted on Render as the static site `techflowminds` (also https://techflowminds.onrender.com), publish directory `public`, auto-deploy from `main`. The domain is registered at Cloudflare; its DNS has an A record `@ -> 216.24.57.1` and a CNAME `www -> techflowminds.onrender.com`, both DNS only (not proxied), and Render issues the SSL certificate.
 
 
 `public/` is a plain static site. Host it on Render (Static Site, publish directory `public`), Netlify, Vercel or GitHub Pages.
