@@ -11,8 +11,16 @@
     EN[el.dataset.i18nHtml] = el.innerHTML;
   });
 
+  /* Contact links carry a Roman Urdu message in data-href-ur; keep the English one to switch back. */
+  document.querySelectorAll("[data-href-ur]").forEach(function (a) { a.dataset.hrefEn = a.getAttribute("href"); });
+  /* Option texts in English, for the WhatsApp message (the visible text changes with the language). */
+  document.querySelectorAll("option").forEach(function (o) { o.dataset.en = o.textContent; });
+
   function setLang(l) {
     var d = l === "ur" ? UR : EN;
+    document.querySelectorAll("[data-href-ur]").forEach(function (a) {
+      a.setAttribute("href", l === "ur" ? a.dataset.hrefUr : a.dataset.hrefEn);
+    });
     document.documentElement.lang = l === "ur" ? "ur" : "en";
     document.documentElement.dir = l === "ur" ? "rtl" : "ltr";
     document.querySelectorAll("[data-i18n]").forEach(function (el) {
@@ -38,20 +46,28 @@
   document.querySelectorAll("form.js-form").forEach(function (f) {
     f.addEventListener("submit", function (e) {
       e.preventDefault();
+      /* The message is in English, or in Roman Urdu while the page is in Urdu. */
+      var roman = document.documentElement.lang === "ur";
+      var LABELS = {
+        "f-name": ["Name", "Naam"], "f-phone": ["Phone / WhatsApp", "Phone / WhatsApp"],
+        "f-product": ["Product", "Product"], "f-msg": ["Message", "Paigham"],
+        "f-budget": ["Budget", "Budget"], "f-time": ["Needed by", "Kab tak chahiye"]
+      };
       var lines = [];
-      f.querySelectorAll("label").forEach(function (lab) {
-        var field = lab.querySelector("input, select, textarea");
-        var name = lab.querySelector("[data-i18n]");
-        if (!field || !name || !field.value.trim()) return;
-        var v = field.tagName === "SELECT" ? field.options[field.selectedIndex].text : field.value.trim();
-        lines.push(name.textContent.trim() + ": " + v);
+      f.querySelectorAll("input, select, textarea").forEach(function (field) {
+        if (!field.id || !field.value.trim()) return;
+        var lab = LABELS[field.id];
+        var name = lab ? lab[roman ? 1 : 0] : field.id;
+        var v = field.tagName === "SELECT" ? (field.options[field.selectedIndex].dataset.en || field.options[field.selectedIndex].text) : field.value.trim();
+        lines.push(name + ": " + v);
       });
       var name = f.querySelector("#f-name"), phone = f.querySelector("#f-phone");
       var bad = [name, phone].filter(function (x) { return x && !x.value.trim(); });
       var err = f.querySelector(".form-error");
       if (bad.length) { if (err) err.hidden = false; bad[0].focus(); return; }
       if (err) err.hidden = true;
-      var text = "TechFlow Minds website\n" + lines.join("\n");
+      var text = (roman ? "Assalam-o-Alaikum TechFlow Minds,\nWebsite se darkhwast:\n"
+                        : "Assalam-o-Alaikum TechFlow Minds,\nRequest from the website:\n") + lines.join("\n");
       var url = "https://wa.me/" + WA + "?text=" + encodeURIComponent(text);
       var n = f.querySelector(".note"); if (n) n.hidden = false;
       // Without the "noopener" feature window.open returns the new tab, so a blocked popup

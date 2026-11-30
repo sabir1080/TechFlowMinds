@@ -93,8 +93,8 @@ def footer(r):
     <a class="brand" href="{r}index.html"><img src="{r}assets/img/logo-mark.svg" width="28" height="28" alt=""><span class="latin">TechFlow <b>Minds</b></span></a>
     <nav><a href="{r}index.html#products" data-i18n="nav.products">Products</a><a href="{r}index.html#games" data-i18n="nav.games">Games</a><a href="{r}products/custom-software.html" data-i18n="nav.custom">Custom Software</a><a href="{r}index.html#contact" data-i18n="nav.contact">Contact</a></nav>
     <div class="foot-contact">
-      <a href="{mail_url()}" class="latin">{C.CONTACT["email"]}</a>
-      <a href="{wa_url()}" target="_blank" rel="noopener"><span data-i18n="c.wa">WhatsApp</span> <span class="latin">{C.CONTACT["whatsapp"]}</span></a>
+      <a {mail_attrs()} class="latin">{C.CONTACT["email"]}</a>
+      <a {wa_attrs()} target="_blank" rel="noopener"><span data-i18n="c.wa">WhatsApp</span> <span class="latin">{C.CONTACT["whatsapp"]}</span></a>
       <a href="{tel_url()}"><span data-i18n="c.call">Call</span> <span class="latin">{C.CONTACT["whatsapp"]}</span></a>
     </div>
     <span data-i18n="foot">© 2026 TechFlow Minds. All rights reserved.</span>
@@ -125,7 +125,7 @@ def layout(r, title, desc, body, ur, page_class=""):
 {body}
 </main>
 {footer(r)}
-<a class="wa-float" href="{wa_url()}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">{WA_ICON}<span data-i18n="c.chat">Chat on WhatsApp</span></a>
+<a class="wa-float" {wa_attrs()} target="_blank" rel="noopener" aria-label="Chat on WhatsApp">{WA_ICON}<span data-i18n="c.chat">Chat on WhatsApp</span></a>
 <script type="application/json" id="i18n-ur">{json.dumps(ur, ensure_ascii=False)}</script>
 <script src="{r}assets/js/main.js"></script>
 </body>
@@ -136,22 +136,51 @@ def layout(r, title, desc, body, ur, page_class=""):
 TOPIC = "TechFlow Minds products"  # set per page in main(); used in pre-filled messages
 
 
-def wa_url(topic=None):
-    """WhatsApp link that opens a chat with a ready-made, editable message."""
+def _topic(lang, topic):
     t = topic or TOPIC
-    text = (f"Assalam-o-Alaikum TechFlow Minds,\n"
-            f"I saw your website and I am interested in {t}.\n"
-            f"Name: \nCity: \nPlease share the details.")
-    return f"{C.CONTACT['wa_link']}?text={quote(text)}"
+    if lang == "ro" and t == "TechFlow Minds products":
+        return "TechFlow Minds ki products"
+    return t
 
 
-def mail_url(topic=None):
-    t = topic or TOPIC
-    subject = f"Enquiry: {t}"
-    body = (f"Assalam-o-Alaikum TechFlow Minds,\n\n"
-            f"I saw your website and I am interested in {t}.\n\n"
-            f"Name:\nCompany:\nCity:\nPhone:\n\nPlease share the details.\n")
+def wa_text(lang="en", topic=None, line=None):
+    """Editable WhatsApp message: English, or Roman Urdu ("ro") for the Urdu page."""
+    t = _topic(lang, topic)
+    if lang == "ro":
+        return ("Assalam-o-Alaikum TechFlow Minds,\n"
+                + (line[1] if line else f"Main ne aap ki website dekhi hai aur mujhe {t} mein dilchaspi hai.") + "\n"
+                "Naam: \nShehar: \nBarah-e-karam details bhej dein.")
+    return ("Assalam-o-Alaikum TechFlow Minds,\n"
+            + (line[0] if line else f"I saw your website and I am interested in {t}.") + "\n"
+            "Name: \nCity: \nPlease share the details.")
+
+
+def wa_url(topic=None, lang="en", line=None):
+    return f"{C.CONTACT['wa_link']}?text={quote(wa_text(lang, topic, line))}"
+
+
+def mail_url(topic=None, lang="en"):
+    t = _topic(lang, topic)
+    if lang == "ro":
+        subject = f"Maloomat: {t}"
+        body = (f"Assalam-o-Alaikum TechFlow Minds,\n\n"
+                f"Main ne aap ki website dekhi hai aur mujhe {t} mein dilchaspi hai.\n\n"
+                f"Naam:\nCompany:\nShehar:\nPhone:\n\nBarah-e-karam details bhej dein.\n")
+    else:
+        subject = f"Enquiry: {t}"
+        body = (f"Assalam-o-Alaikum TechFlow Minds,\n\n"
+                f"I saw your website and I am interested in {t}.\n\n"
+                f"Name:\nCompany:\nCity:\nPhone:\n\nPlease share the details.\n")
     return f"mailto:{C.CONTACT['email']}?subject={quote(subject)}&body={quote(body)}"
+
+
+def wa_attrs(topic=None, line=None):
+    """href in English plus the Roman Urdu version the language toggle swaps in."""
+    return f'href="{wa_url(topic, "en", line)}" data-href-ur="{wa_url(topic, "ro", line)}"'
+
+
+def mail_attrs(topic=None):
+    return f'href="{mail_url(topic)}" data-href-ur="{mail_url(topic, "ro")}"'
 
 
 def tel_url():
@@ -161,8 +190,8 @@ def tel_url():
 def reach(pg):
     c = C.CONTACT
     return f'''<div class="reach">
-        <a href="{mail_url()}">{pg.s("c.email", ("Email", "ای میل"), tag="small")}<span class="latin">{c["email"]}</span></a>
-        <a href="{wa_url()}" target="_blank" rel="noopener">{pg.s("c.wa", ("WhatsApp", "واٹس ایپ"), tag="small")}<span class="latin">{c["whatsapp"]}</span></a>
+        <a {mail_attrs()}>{pg.s("c.email", ("Email", "ای میل"), tag="small")}<span class="latin">{c["email"]}</span></a>
+        <a {wa_attrs()} target="_blank" rel="noopener">{pg.s("c.wa", ("WhatsApp", "واٹس ایپ"), tag="small")}<span class="latin">{c["whatsapp"]}</span></a>
         <a href="{tel_url()}">{pg.s("c.call", ("Call", "کال کریں"), tag="small")}<span class="latin">{c["whatsapp"]}</span></a>
       </div>'''
 
@@ -287,9 +316,10 @@ def demo_line(pg, p):
     d = p.get("demo")
     if not d:
         return ""
+    demo_ask = (f"I would like a demo login for {p['name']}.", f"Mujhe {p['name']} ka demo login chahiye.")
     return (f'<div class="demo-line"><a href="{d["url"]}" target="_blank" rel="noopener">'
             f'<span data-i18n="demo.btn">Open the live demo</span> <span class="arrow">↗</span></a>'
-            + (f'<a class="demo-wa" href="{wa_url("a demo login for " + p["name"])}" target="_blank" rel="noopener">'
+            + (f'<a class="demo-wa" {wa_attrs(line=demo_ask)} target="_blank" rel="noopener">'
                f'{pg.s("demo.login", d["login"], tag="small")}</a>' if d.get("login_on_whatsapp")
                else pg.s("demo.login", d["login"], tag="small")) +
             f'<small data-i18n="demo.note">Runs on a free server: the first visit can take about a minute.</small></div>')
