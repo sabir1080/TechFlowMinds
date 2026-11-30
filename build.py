@@ -159,7 +159,7 @@ def wa_url(topic=None, lang="en", line=None):
     return f"{C.CONTACT['wa_link']}?text={quote(wa_text(lang, topic, line))}"
 
 
-def mail_url(topic=None, lang="en"):
+def mail_parts(topic=None, lang="en"):
     t = _topic(lang, topic)
     if lang == "ro":
         subject = f"Maloomat: {t}"
@@ -171,7 +171,19 @@ def mail_url(topic=None, lang="en"):
         body = (f"Assalam-o-Alaikum TechFlow Minds,\n\n"
                 f"I saw your website and I am interested in {t}.\n\n"
                 f"Name:\nCompany:\nCity:\nPhone:\n\nPlease share the details.\n")
+    return subject, body
+
+
+def mail_url(topic=None, lang="en"):
+    subject, body = mail_parts(topic, lang)
     return f"mailto:{C.CONTACT['email']}?subject={quote(subject)}&body={quote(body)}"
+
+
+def gmail_url(topic=None, lang="en"):
+    """Gmail's web compose window: used on computers, where mailto often has no mail app to open."""
+    subject, body = mail_parts(topic, lang)
+    return (f"https://mail.google.com/mail/?view=cm&fs=1&to={quote(C.CONTACT['email'])}"
+            f"&su={quote(subject)}&body={quote(body)}")
 
 
 def wa_attrs(topic=None, line=None):
@@ -180,7 +192,8 @@ def wa_attrs(topic=None, line=None):
 
 
 def mail_attrs(topic=None):
-    return f'href="{mail_url(topic)}" data-href-ur="{mail_url(topic, "ro")}"'
+    return (f'href="{mail_url(topic)}" data-href-ur="{mail_url(topic, "ro")}" '
+            f'data-gmail="{gmail_url(topic)}" data-gmail-ur="{gmail_url(topic, "ro")}"')
 
 
 def tel_url():
@@ -193,7 +206,8 @@ def reach(pg):
         <a {mail_attrs()}>{pg.s("c.email", ("Email", "ای میل"), tag="small")}<span class="latin">{c["email"]}</span></a>
         <a {wa_attrs()} target="_blank" rel="noopener">{pg.s("c.wa", ("WhatsApp", "واٹس ایپ"), tag="small")}<span class="latin">{c["whatsapp"]}</span></a>
         <a href="{tel_url()}">{pg.s("c.call", ("Call", "کال کریں"), tag="small")}<span class="latin">{c["whatsapp"]}</span></a>
-      </div>'''
+      </div>
+      <button type="button" class="copy-email" data-copy="{c["email"]}"><span data-i18n="c.copy">Copy email address</span></button>'''
 
 
 def contact_block(pg, preset):

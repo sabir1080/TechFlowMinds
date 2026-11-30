@@ -13,6 +13,35 @@
 
   /* Contact links carry a Roman Urdu message in data-href-ur; keep the English one to switch back. */
   document.querySelectorAll("[data-href-ur]").forEach(function (a) { a.dataset.hrefEn = a.getAttribute("href"); });
+  /* Email links: phones open their mail app (mailto); computers usually have none, so open Gmail's compose window. */
+  var isPhone = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+  document.querySelectorAll("a[data-gmail]").forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      if (isPhone) return;
+      e.preventDefault();
+      var url = document.documentElement.lang === "ur" ? a.dataset.gmailUr : a.dataset.gmail;
+      var w = window.open(url, "_blank");
+      if (w) { try { w.opener = null; } catch (x) {} } else { window.location.href = url; }
+    });
+  });
+  /* Copy the email address, for people who use another mail service. */
+  document.querySelectorAll(".copy-email").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var label = b.querySelector("span"), done = function () {
+        var old = label.textContent;
+        label.textContent = document.documentElement.lang === "ur" ? (UR["c.copied"] || "Copied") : "Copied";
+        setTimeout(function () { label.textContent = old; }, 1800);
+      };
+      var fallback = function () {
+        var t = document.createElement("textarea"); t.value = b.dataset.copy; document.body.appendChild(t);
+        t.select(); try { document.execCommand("copy"); done(); } catch (x) {} t.remove();
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(b.dataset.copy).then(done, fallback);
+      } else { fallback(); }
+    });
+  });
+
   /* Option texts in English, for the WhatsApp message (the visible text changes with the language). */
   document.querySelectorAll("option").forEach(function (o) { o.dataset.en = o.textContent; });
 
