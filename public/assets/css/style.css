@@ -321,10 +321,12 @@ html[dir="rtl"] .ideaflow b{font-family:var(--f-urdu)}
 @media (max-width:900px){.shots-desktop{grid-template-columns:1fr 1fr}.shots-phone{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:520px){.shots-desktop{grid-template-columns:1fr}.shots-phone{grid-template-columns:1fr 1fr}}
 .reach{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
-.reach div{display:grid;gap:2px;padding:12px 16px;border-radius:14px;background:var(--surface);border:1px solid var(--line);min-width:0}
+.reach a{display:grid;gap:2px;padding:12px 16px;border-radius:14px;background:var(--surface);border:1px solid var(--line);min-width:0}
 .reach small{color:var(--muted);font-size:12.5px}
-.reach span,.reach a{font-weight:700;color:var(--ink);text-decoration:none;user-select:all}
-.reach a:hover{color:var(--accent)}
+.reach a{text-decoration:none;color:var(--ink);transition:border-color .2s,transform .2s}
+.reach a span{font-weight:700}
+.reach a:hover{border-color:var(--accent);transform:translateY(-2px)}
+.reach a:hover span{color:var(--accent)}
 .soon-mark{display:grid;place-items:center;min-height:240px}
 .soon-mark .ico{width:150px;height:150px;border-radius:40px;background:rgba(255,154,168,.12);color:#FF9AA8;box-shadow:0 0 0 18px rgba(255,154,168,.05),0 0 0 40px rgba(255,154,168,.03)}
 .soon-mark .ico svg{width:72px;height:72px}
@@ -350,3 +352,15 @@ html[dir="rtl"] h1.latin,html[dir="rtl"] h3.latin{line-height:1.08;letter-spacin
 .demo-line a{color:var(--pa-hero);font-weight:700;text-decoration:none}
 .demo-line a:hover{text-decoration:underline}
 .demo-line small{color:var(--hero-muted);font-size:13px}
+
+/* Footer contacts and the floating WhatsApp button */
+.foot-contact{display:flex;flex-wrap:wrap;gap:6px 18px}
+.foot-contact a{color:var(--hero-ink);text-decoration:none}
+.foot-contact a:hover{color:#2CC4B5}
+.wa-float{position:fixed;z-index:40;inset-inline-end:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:8px;padding:12px 16px;border-radius:999px;background:#1FA855;color:#fff;font-weight:700;font-size:14.5px;text-decoration:none;box-shadow:0 12px 30px -10px rgba(0,0,0,.45);transition:transform .2s}
+.wa-float:hover{transform:translateY(-3px)}
+.wa-float svg{width:24px;height:24px;flex:none}
+html[dir="rtl"] .wa-float{font-family:var(--f-urdu);padding-block:8px 12px}
+@media (max-width:560px){.wa-float span{display:none}.wa-float{padding:14px}}
+footer{padding-bottom:64px}
+.demo-line a.demo-wa small{color:var(--pa-hero);text-decoration:underline;font-weight:600}

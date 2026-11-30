@@ -16,6 +16,7 @@ COMMON_UR = {
     "f.send": "واٹس ایپ پر بھیجیں",
     "f.note": "آپ کا پیغام واٹس ایپ میں کھل گیا ہے۔ وہاں بھیجیں دبائیں، ہم جلد جواب دیں گے۔",
     "f.err": "براہِ کرم اپنا نام اور فون نمبر لکھیں۔",
+    "c.email": "ای میل", "c.wa": "واٹس ایپ", "c.call": "کال کریں", "c.chat": "واٹس ایپ پر بات کریں",
     "demo.btn": "لائیو ڈیمو کھولیں",
     "demo.note": "مفت سرور پر ہے: پہلی بار کھلنے میں ایک منٹ لگ سکتا ہے۔",
     "foot": "© 2026 ٹیک فلو مائنڈز۔ جملہ حقوق محفوظ ہیں۔",
@@ -44,7 +45,8 @@ PRODUCTS = [
         "key": "trade", "video": None,
         # Render service "tradeflow_demo"; its README keeps the login private.
         "demo": {"url": "https://tradeflow-demo.onrender.com/",
-                 "login": ("Ask us on WhatsApp for a demo login.", "ڈیمو لاگ اِن کے لیے واٹس ایپ پر رابطہ کریں۔")}, "slug": "tradeflowerp", "name": "TradeFlowERP", "status": "live",
+                 "login": ("Ask us on WhatsApp for a demo login.", "ڈیمو لاگ اِن کے لیے واٹس ایپ پر رابطہ کریں۔"),
+                 "login_on_whatsapp": True}, "slug": "tradeflowerp", "name": "TradeFlowERP", "status": "live",
         "tag": ("Retail & trading", "ریٹیل اور تجارت"),
         "title": ("Stock, sales and accounts, posted to one ledger.", "اسٹاک، سیل اور اکاؤنٹس، سب ایک ہی لیجر میں۔"),
         "lede": ("TradeFlowERP runs inventory across warehouses, a counter POS, purchasing, customers and suppliers, and full double-entry accounting. Every posted document writes a journal entry, so your financial statements always match your stock and sales.",

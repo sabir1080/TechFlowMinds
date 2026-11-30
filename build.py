@@ -7,6 +7,7 @@ import html
 import json
 import re
 import shutil
+from urllib.parse import quote
 from pathlib import Path
 
 import content as C
@@ -83,11 +84,19 @@ def header(r):
 </header>'''
 
 
+WA_ICON = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>')
+
+
 def footer(r):
     return f'''<footer>
   <div class="wrap">
     <a class="brand" href="{r}index.html"><img src="{r}assets/img/logo-mark.svg" width="28" height="28" alt=""><span class="latin">TechFlow <b>Minds</b></span></a>
     <nav><a href="{r}index.html#products" data-i18n="nav.products">Products</a><a href="{r}index.html#games" data-i18n="nav.games">Games</a><a href="{r}products/custom-software.html" data-i18n="nav.custom">Custom Software</a><a href="{r}index.html#contact" data-i18n="nav.contact">Contact</a></nav>
+    <div class="foot-contact">
+      <a href="{mail_url()}" class="latin">{C.CONTACT["email"]}</a>
+      <a href="{wa_url()}" target="_blank" rel="noopener"><span data-i18n="c.wa">WhatsApp</span> <span class="latin">{C.CONTACT["whatsapp"]}</span></a>
+      <a href="{tel_url()}"><span data-i18n="c.call">Call</span> <span class="latin">{C.CONTACT["whatsapp"]}</span></a>
+    </div>
     <span data-i18n="foot">© 2026 TechFlow Minds. All rights reserved.</span>
   </div>
 </footer>'''
@@ -116,6 +125,7 @@ def layout(r, title, desc, body, ur, page_class=""):
 {body}
 </main>
 {footer(r)}
+<a class="wa-float" href="{wa_url()}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">{WA_ICON}<span data-i18n="c.chat">Chat on WhatsApp</span></a>
 <script type="application/json" id="i18n-ur">{json.dumps(ur, ensure_ascii=False)}</script>
 <script src="{r}assets/js/main.js"></script>
 </body>
@@ -123,11 +133,37 @@ def layout(r, title, desc, body, ur, page_class=""):
 '''
 
 
+TOPIC = "TechFlow Minds products"  # set per page in main(); used in pre-filled messages
+
+
+def wa_url(topic=None):
+    """WhatsApp link that opens a chat with a ready-made, editable message."""
+    t = topic or TOPIC
+    text = (f"Assalam-o-Alaikum TechFlow Minds,\n"
+            f"I saw your website and I am interested in {t}.\n"
+            f"Name: \nCity: \nPlease share the details.")
+    return f"{C.CONTACT['wa_link']}?text={quote(text)}"
+
+
+def mail_url(topic=None):
+    t = topic or TOPIC
+    subject = f"Enquiry: {t}"
+    body = (f"Assalam-o-Alaikum TechFlow Minds,\n\n"
+            f"I saw your website and I am interested in {t}.\n\n"
+            f"Name:\nCompany:\nCity:\nPhone:\n\nPlease share the details.\n")
+    return f"mailto:{C.CONTACT['email']}?subject={quote(subject)}&body={quote(body)}"
+
+
+def tel_url():
+    return "tel:+" + re.sub(r"\D", "", C.CONTACT["whatsapp"])
+
+
 def reach(pg):
     c = C.CONTACT
     return f'''<div class="reach">
-        <div>{pg.s("c.email", ("Email", "ای میل"), tag="small")}<span class="latin sel">{c["email"]}</span></div>
-        <div>{pg.s("c.wa", ("WhatsApp", "واٹس ایپ"), tag="small")}<a class="latin" href="{c["wa_link"]}" target="_blank" rel="noopener">{c["whatsapp"]}</a></div>
+        <a href="{mail_url()}">{pg.s("c.email", ("Email", "ای میل"), tag="small")}<span class="latin">{c["email"]}</span></a>
+        <a href="{wa_url()}" target="_blank" rel="noopener">{pg.s("c.wa", ("WhatsApp", "واٹس ایپ"), tag="small")}<span class="latin">{c["whatsapp"]}</span></a>
+        <a href="{tel_url()}">{pg.s("c.call", ("Call", "کال کریں"), tag="small")}<span class="latin">{c["whatsapp"]}</span></a>
       </div>'''
 
 
@@ -253,7 +289,9 @@ def demo_line(pg, p):
         return ""
     return (f'<div class="demo-line"><a href="{d["url"]}" target="_blank" rel="noopener">'
             f'<span data-i18n="demo.btn">Open the live demo</span> <span class="arrow">↗</span></a>'
-            f'{pg.s("demo.login", d["login"], tag="small")}'
+            + (f'<a class="demo-wa" href="{wa_url("a demo login for " + p["name"])}" target="_blank" rel="noopener">'
+               f'{pg.s("demo.login", d["login"], tag="small")}</a>' if d.get("login_on_whatsapp")
+               else pg.s("demo.login", d["login"], tag="small")) +
             f'<small data-i18n="demo.note">Runs on a free server: the first visit can take about a minute.</small></div>')
 
 
@@ -521,6 +559,11 @@ def game_page(g, art):
     return layout("../", f'{g["name"]} | {SITE}', g["lede"][0], body, pg.ur, f'pa-{g["key"]}')
 
 
+def set_topic(t):
+    global TOPIC
+    TOPIC = t
+
+
 def main():
     if OUT.exists():
         shutil.rmtree(OUT)
@@ -528,7 +571,9 @@ def main():
     (OUT / "games").mkdir()
     shutil.copytree(ROOT / "assets", OUT / "assets")
 
+    set_topic("TechFlow Minds products")
     home = (ROOT / "src/home.html").read_text()
+    home = home.replace("<!--REACH-->", reach(Page()))
     home_ur = dict(C.COMMON_UR)
     home_ur.update(json.loads((ROOT / "src/home.ur.json").read_text()))
     (OUT / "index.html").write_text(layout(
@@ -537,13 +582,16 @@ def main():
         home, home_ur))
 
     for p in C.PRODUCTS:
+        set_topic(p["name"])
         (OUT / "products" / f'{p["slug"]}.html').write_text(product_page(p))
+    set_topic("Custom Software")
     (OUT / "products/custom-software.html").write_text(custom_page())
 
     for n, g in enumerate(C.GAMES, 1):
         # The fallback artwork is the inline SVG on the home page's card for this game (class "g<n>").
         m = re.search(r'<article class="game g%d">.*?<div class="art">\s*(<svg.*?</svg>|<img[^>]*>)' % n, home, re.S)
         art = m.group(1) if m else ""
+        set_topic(g["name"])
         (OUT / "games" / f'{g["slug"]}.html').write_text(game_page(g, art))
     print("Built", sum(1 for _ in OUT.rglob("*.html")), "pages into", OUT)
 
