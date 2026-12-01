@@ -257,7 +257,9 @@ GAMES = [
     },
     # Source: sabir1080/BatForceStrick (Godot 4.5 project; export presets for Windows, Android and Linux).
     {
-        "key": "game2", "video": None, "slug": "bat-force-strikes", "name": "Bat Force Strikes",
+        "key": "game2", "video": None, "hero": "main-menu.webp", "slug": "bat-force-strikes", "name": "Bat Force Strikes",
+        "built_by": ("Built by the TechFlow Minds game team with the Godot engine, on top of GDQuest's Godot 4 starter project.",
+                     "ٹیک فلو مائنڈز کی گیم ٹیم نے گوڈو انجن سے، GDQuest کے گوڈو 4 اسٹارٹر پروجیکٹ کی بنیاد پر بنایا۔"),
         "status": ("In development", "تیاری کے مراحل میں"),
         "genre": ("3D shooter · Action", "3D شوٹر · ایکشن"),
         "title": ("Stop the swarm at its source.", "غول کو اس کی جڑ سے روکیں۔"),
@@ -265,7 +267,14 @@ GAMES = [
                  "اسپانرز سے چمگادڑیں نکل کر میدان میں آپ کا پیچھا کرتی ہیں۔ انہیں گرائیں، اسپانرز تباہ کریں اور صحت ختم ہونے سے پہلے ہر لیول صاف کریں۔"),
         "platforms": ["WINDOWS", "ANDROID", "LINUX"],
         "shots_kind": "desktop",
-        "shots": [],  # add files to assets/screens/bat-force-strikes/ and list them here
+        "shots": [
+            ("spawner-wave.webp", ("Level 1: bats leave the spawner", "لیول 1: اسپانر سے نکلتی چمگادڑیں")),
+            ("desert-level.webp", ("Level 2: the desert arena", "لیول 2: صحرائی میدان")),
+            ("level-3.webp", ("Level 3: health apple and bonus balls", "لیول 3: ہیلتھ ایپل اور بونس گیندیں")),
+            ("briefing.webp", ("Mission briefing and controls", "مشن بریفنگ اور کنٹرولز")),
+            ("high-scores.webp", ("Top 10 high scores", "ٹاپ 10 ہائی اسکورز")),
+            ("main-menu.webp", ("Main menu", "مین مینیو")),
+        ],
         "feat_title": ("How a round plays.", "ایک راؤنڈ کیسے کھیلا جاتا ہے۔"),
         "features": [
             (("Bat swarms", "چمگادڑوں کے غول"), ("Bats fly straight at you, and each one takes three hits.", "چمگادڑیں سیدھی آپ کی طرف آتی ہیں، اور ہر ایک کو گرانے کے لیے تین وار چاہئیں۔")),
