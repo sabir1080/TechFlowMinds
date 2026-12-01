@@ -76,6 +76,7 @@ Ubuntu Condensed ("Software Company"), converted to outlines. Every PNG below is
 | `og-image.png` | 1200 x 630 | Preview when a link is shared on WhatsApp, Facebook, etc. |
 | `favicon.svg`, `favicon-32.png`, `favicon-64.png` | | Browser tab icon |
 | `apple-touch-icon.png`, `icon-512.png` | 180, 512 | Phone home-screen icons, on white |
+| `profile-picture.png` | 1024 x 1024, white | Profile picture for Gmail / Google, WhatsApp and social accounts (butterfly kept clear of the round crop) |
 
 ## Build
 
