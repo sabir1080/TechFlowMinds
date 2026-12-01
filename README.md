@@ -60,6 +60,18 @@ Use `"shots_kind": "desktop"` for wide screens and `"phone"` for mobile screens.
 
 Cyber Coins Adventure has its YouTube trailer; the other pages still show the video placeholder. Run `python3 build.py` after any change.
 
+## Logo files (`assets/img/`)
+
+Made from the official TechFlow-Minds logo (butterfly mark, "TechFlow-Minds", "Software Company").
+
+| File | Used for |
+|---|---|
+| `logo-mark.png` | Butterfly mark only, transparent: header and footer (the dark bands would hide the logo's dark red text) |
+| `logo-full.png` | Full logo, transparent: for light backgrounds |
+| `og-image.png` | Full logo on white, 1200 x 630: preview when a link is shared on WhatsApp, Facebook, etc. |
+| `favicon-32.png`, `favicon-64.png` | Browser tab icon |
+| `apple-touch-icon.png`, `icon-512.png` | Phone home-screen icons, on white |
+
 ## Build
 
 ```bash
@@ -80,4 +92,3 @@ Live at **https://techflowminds.com** (`www.techflowminds.com` redirects to it).
 - Forms open WhatsApp (+92 345 3231545) with the visitor's message filled in; the site has no backend.
 - Bat Force Strikes screenshots and most videos still use placeholders (see above).
 - MedFlowERP shows only a coming-soon page until its product details are available.
-- The logo in `assets/img/` is a placeholder until the final brand logo is provided.

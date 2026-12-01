@@ -40,7 +40,8 @@ html[dir="rtl"] .arrow{transform:scaleX(-1);display:inline-block}
 header.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:color-mix(in srgb,var(--hero) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--hero-line);color:var(--hero-ink)}
 .nav .wrap{display:flex;align-items:center;gap:20px;height:68px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--f-display);font-weight:800;font-size:19px;letter-spacing:-.02em;white-space:nowrap}
-.brand b{color:#2CC4B5;font-weight:800}
+.brand b{font-weight:800;background:linear-gradient(90deg,#F0168E,#9B3DBF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand img{object-fit:contain}
 .nav ul{display:flex;gap:4px;list-style:none;margin:0 auto;padding:0}
 .nav ul a{display:block;padding:8px 12px;border-radius:999px;text-decoration:none;font-size:14.5px;font-weight:600;color:var(--hero-muted);transition:color .2s,background .2s}
 .nav ul a:hover{color:var(--hero-ink);background:var(--hero-line)}

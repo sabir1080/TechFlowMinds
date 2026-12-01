@@ -67,7 +67,7 @@ def header(r):
     return f'''<header class="nav">
   <div class="wrap">
     <a class="brand" href="{r}index.html" aria-label="{SITE}">
-      <img src="{r}assets/img/logo-mark.svg" width="34" height="34" alt="">
+      <img src="{r}assets/img/logo-mark.png" width="38" height="38" alt="">
       <span class="latin">TechFlow <b>Minds</b></span>
     </a>
     <ul>
@@ -90,7 +90,7 @@ WA_ICON = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor
 def footer(r):
     return f'''<footer>
   <div class="wrap">
-    <a class="brand" href="{r}index.html"><img src="{r}assets/img/logo-mark.svg" width="28" height="28" alt=""><span class="latin">TechFlow <b>Minds</b></span></a>
+    <a class="brand" href="{r}index.html"><img src="{r}assets/img/logo-mark.png" width="32" height="32" alt=""><span class="latin">TechFlow <b>Minds</b></span></a>
     <nav><a href="{r}index.html#products" data-i18n="nav.products">Products</a><a href="{r}index.html#games" data-i18n="nav.games">Games</a><a href="{r}products/custom-software.html" data-i18n="nav.custom">Custom Software</a><a href="{r}index.html#contact" data-i18n="nav.contact">Contact</a></nav>
     <div class="foot-contact">
       <a {mail_attrs()} class="latin">{C.CONTACT["email"]}</a>
@@ -112,8 +112,17 @@ def layout(r, title, desc, body, ur, page_class=""):
 <meta name="description" content="{html.escape(desc)}">
 <meta property="og:title" content="{html.escape(title)}">
 <meta property="og:description" content="{html.escape(desc)}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TechFlow Minds">
+<meta property="og:image" content="https://techflowminds.com/assets/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://techflowminds.com/assets/img/og-image.png">
 <meta name="theme-color" content="#071A1E">
-<link rel="icon" href="{r}assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="{r}assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="{r}assets/img/favicon-64.png" sizes="64x64" type="image/png">
+<link rel="apple-touch-icon" href="{r}assets/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@500&family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap">
