@@ -62,15 +62,20 @@ Cyber Coins Adventure has its YouTube trailer; the other pages still show the vi
 
 ## Logo files (`assets/img/`)
 
-Made from the official TechFlow-Minds logo (butterfly mark, "TechFlow-Minds", "Software Company").
+Made from the official TechFlow-Minds logo. The butterfly is traced to a vector from the owner's transparent PNG
+(gradient colours sampled from it); the words are set in the logo's typeface, Ubuntu Bold ("TechFlow-Minds") and
+Ubuntu Condensed ("Software Company"), converted to outlines. Every PNG below is rendered from these vectors.
 
-| File | Used for |
-|---|---|
-| `logo-mark.png` | Butterfly mark only, transparent: header and footer (the dark bands would hide the logo's dark red text) |
-| `logo-full.png` | Full logo, transparent: for light backgrounds |
-| `og-image.png` | Full logo on white, 1200 x 630: preview when a link is shared on WhatsApp, Facebook, etc. |
-| `favicon-32.png`, `favicon-64.png` | Browser tab icon |
-| `apple-touch-icon.png`, `icon-512.png` | Phone home-screen icons, on white |
+| File | Size | Used for |
+|---|---|---|
+| `logo-mark.svg` | vector | Header and footer (sharp at any size); the dark bands would hide the logo's dark red text, so only the butterfly is used there |
+| `logo-full.svg` | vector | Full logo, for print, PDFs, brochures |
+| `logo-mark.png` | 1024 x 1024, transparent | Butterfly mark as an image |
+| `logo-full.png` | 1464 x 1860, transparent | Full logo for light backgrounds |
+| `logo-full-white.png` | 1664 x 2060, white | Full logo on white |
+| `og-image.png` | 1200 x 630 | Preview when a link is shared on WhatsApp, Facebook, etc. |
+| `favicon.svg`, `favicon-32.png`, `favicon-64.png` | | Browser tab icon |
+| `apple-touch-icon.png`, `icon-512.png` | 180, 512 | Phone home-screen icons, on white |
 
 ## Build
 
