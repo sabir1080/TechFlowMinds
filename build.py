@@ -323,6 +323,37 @@ def modules(pg, items, key_prefix, eyebrow, title, sub):
 </section>'''
 
 
+def pricing_block(pg, p):
+    pr = p.get("pricing")
+    if not pr:
+        return ""
+    cards = []
+    for i, pl in enumerate(pr["plans"], 1):
+        k = f"pr{i}"
+        items = "".join(f'<li>{pg.s(f"{k}.i{j}", it)}</li>' for j, it in enumerate(pl["items"], 1))
+        ask = (f"I am interested in the {p['name']} {pl['name'][0]} package (Rs {pl['price']}/month).",
+               f"Mujhe {p['name']} ka {pl['name'][0]} package (Rs {pl['price']}/month) chahiye.")
+        badge = pg.s("pr.popular", ("Most popular", "سب سے مقبول"), cls="price-badge") if pl.get("popular") else ""
+        cards.append(f'''<article class="price{' popular' if pl.get('popular') else ''}">
+      {badge}{pg.s(f"{k}.n", pl["name"], tag="h3")}
+      {pg.s(f"{k}.f", pl["for"], tag="p", cls="price-for")}
+      <div class="price-amt"><span class="latin">Rs {pl["price"]}</span>{pg.s("pr.mo", ("/month", "/ماہانہ"), tag="small")}</div>
+      <p class="price-yr"><span class="latin">Rs {pl["yearly"]}</span> {pg.s("pr.yr", ("per year (2 months free)", "سالانہ (2 ماہ مفت)"))}</p>
+      <ul>{items}</ul>
+      <a class="btn {'btn-primary' if pl.get('popular') else 'price-out'}" {wa_attrs(line=ask)} target="_blank" rel="noopener">{pg.s("pr.cta", ("Get this package", "یہ پیکج لیں"))}</a>
+    </article>''')
+    return f'''<section id="pricing" class="band-soft">
+  <div class="wrap">
+    <div class="sec-head">
+      {pg.s("pr.eyebrow", ("Pricing", "قیمتیں"), cls="eyebrow")}
+      {pg.s("pr.title", pr["title"], tag="h2")}
+      {pg.s("pr.sub", pr["sub"], tag="p")}
+    </div>
+    <div class="prices">{"".join(cards)}</div>
+  </div>
+</section>'''
+
+
 def who_block(pg, items, title):
     chips = "".join(pg.s(f"who{i}", w) for i, w in enumerate(items, 1))
     return f'''<section class="band-soft">
@@ -459,6 +490,8 @@ def product_page(p):
         return soon_page(p)
     pg = Page()
     r = "../"
+    see_prices = ("\n        " + pg.t("p.seeprices", "See prices", "قیمتیں دیکھیں", tag="a", cls="btn btn-ghost",
+                                       attrs=' href="#pricing"')) if p.get("pricing") else ""
     hero = f'''<section class="hero phero" style="padding:0">
   <canvas id="flow" aria-hidden="true"></canvas>
   <div class="wrap">
@@ -470,7 +503,7 @@ def product_page(p):
       {pg.s("p.lede", p["lede"], tag="p", cls="lede")}
       <div class="ctas">
         <a class="btn btn-primary" href="#contact"><span data-i18n="hero.cta1">Book a free demo</span> <span class="arrow">→</span></a>
-        <a class="btn btn-ghost" href="#modules" data-i18n="p.seemods">See all modules</a>
+        <a class="btn btn-ghost" href="#modules" data-i18n="p.seemods">See all modules</a>{see_prices}
       </div>
       {demo_line(pg, p)}
     </div>
@@ -478,17 +511,18 @@ def product_page(p):
   </div>
 </section>'''
     pg.ur["p.seemods"] = "تمام ماڈیولز دیکھیں"
-    body = "\n".join([
+    body = "\n".join(part for part in [
         hero,
         modules(pg, p["modules"], "m", ("Modules", "ماڈیولز"), p["mods_title"],
                 ("Taken from the product itself: each item below is built and working.",
                  "یہ سب پروڈکٹ سے لیا گیا ہے: نیچے دی گئی ہر سہولت بنی ہوئی اور کام کر رہی ہے۔")),
+        pricing_block(pg, p),
         video_block(pg, p),
         gallery(pg, p),
         who_block(pg, p["who"], p["who_title"]),
         contact_block(pg, p["name"]),
         others_block(pg, p["slug"]),
-    ])
+    ] if part)
     return layout(r, f'{p["name"]} | {SITE}', p["lede"][0], body, pg.ur, f'pa-{p["key"]}')
 
 
