@@ -57,7 +57,7 @@ Use `"shots_kind": "desktop"` for wide screens and `"phone"` for mobile screens.
 | EduFlowERP | `assets/screens/eduflowerp/` | yes (10) |
 | MedFlowERP | `assets/screens/medflowerp/` | yes (10, from the demo hospital) |
 | Cyber Coins Adventure | `assets/screens/cyber-coins-adventure/` | yes (6) |
-| Bat Force Strikes | `assets/screens/bat-force-strikes/` | not yet |
+| Bat Force Strikes | `assets/screens/bat-force-strikes/` | yes (6) |
 
 Cyber Coins Adventure has its YouTube trailer; the other pages still show the video placeholder. Run `python3 build.py` after any change.
 

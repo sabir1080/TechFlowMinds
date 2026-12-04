@@ -604,8 +604,8 @@ def game_page(g, art):
     body = "\n".join([
         hero,
         modules(pg, g["features"], "gf", ("Gameplay", "گیم پلے"), g["feat_title"],
-                ("Built by the TechFlow Minds game team with the Godot engine.",
-                 "ٹیک فلو مائنڈز کی گیم ٹیم نے گوڈو انجن سے بنایا۔")),
+                g.get("built_by", ("Built by the TechFlow Minds game team with the Godot engine.",
+                                   "ٹیک فلو مائنڈز کی گیم ٹیم نے گوڈو انجن سے بنایا۔"))),
         video_block(pg, g),
         gallery(pg, g),
         contact,
