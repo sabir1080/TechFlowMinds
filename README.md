@@ -55,6 +55,7 @@ Use `"shots_kind": "desktop"` for wide screens and `"phone"` for mobile screens.
 | TradeFlowERP | `assets/screens/tradeflowerp/` | yes (12) |
 | RestaurantERP | `assets/screens/restauranterp/` | yes (12, from the demo data) |
 | EduFlowERP | `assets/screens/eduflowerp/` | yes (10) |
+| MedFlowERP | `assets/screens/medflowerp/` | yes (10, from the demo hospital) |
 | Cyber Coins Adventure | `assets/screens/cyber-coins-adventure/` | yes (6) |
 | Bat Force Strikes | `assets/screens/bat-force-strikes/` | yes (6) |
 
@@ -97,4 +98,3 @@ Live at **https://techflowminds.com** (`www.techflowminds.com` redirects to it).
 
 - Forms open WhatsApp (+92 345 3231545) with the visitor's message filled in; the site has no backend.
 - Bat Force Strikes screenshots and most videos still use placeholders (see above).
-- MedFlowERP shows only a coming-soon page until its product details are available.
