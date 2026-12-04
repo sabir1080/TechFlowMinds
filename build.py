@@ -333,12 +333,14 @@ def pricing_block(pg, p):
         items = "".join(f'<li>{pg.s(f"{k}.i{j}", it)}</li>' for j, it in enumerate(pl["items"], 1))
         ask = (f"I am interested in the {p['name']} {pl['name'][0]} package (Rs {pl['price']}/month).",
                f"Mujhe {p['name']} ka {pl['name'][0]} package (Rs {pl['price']}/month) chahiye.")
+        yearly = (f'<p class="price-yr"><span class="latin">Rs {pl["yearly"]}</span> '
+                  f'{pg.s("pr.yr", ("per year (2 months free)", "سالانہ (2 ماہ مفت)"))}</p>') if pl.get("yearly") else ""
         badge = pg.s("pr.popular", ("Most popular", "سب سے مقبول"), cls="price-badge") if pl.get("popular") else ""
         cards.append(f'''<article class="price{' popular' if pl.get('popular') else ''}">
       {badge}{pg.s(f"{k}.n", pl["name"], tag="h3")}
       {pg.s(f"{k}.f", pl["for"], tag="p", cls="price-for")}
       <div class="price-amt"><span class="latin">Rs {pl["price"]}</span>{pg.s("pr.mo", ("/month", "/ماہانہ"), tag="small")}</div>
-      <p class="price-yr"><span class="latin">Rs {pl["yearly"]}</span> {pg.s("pr.yr", ("per year (2 months free)", "سالانہ (2 ماہ مفت)"))}</p>
+      {yearly}
       <ul>{items}</ul>
       <a class="btn {'btn-primary' if pl.get('popular') else 'price-out'}" {wa_attrs(line=ask)} target="_blank" rel="noopener">{pg.s("pr.cta", ("Get this package", "یہ پیکج لیں"))}</a>
     </article>''')
