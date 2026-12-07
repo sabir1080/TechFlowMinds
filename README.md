@@ -8,6 +8,7 @@ Company website and product showcase for **TechFlow Minds**.
 | RestaurantERP (restaurants & cafés) | `public/products/restauranterp.html` |
 | EduFlowERP (schools & colleges) | `public/products/eduflowerp.html` |
 | MedFlowERP (hospitals & clinics) | `public/products/medflowerp.html` |
+| PharmacyFlow (pharmacies & medical stores) | `public/products/pharmacyflow.html` |
 | Custom Software | `public/products/custom-software.html` |
 | Cyber Coins Adventure (game) | `public/games/cyber-coins-adventure.html` |
 | Bat Force Strikes (game) | `public/games/bat-force-strikes.html` |
@@ -48,6 +49,8 @@ Use `"shots_kind": "desktop"` for wide screens and `"phone"` for mobile screens.
 "video": {"file": "assets/video/restauranterp.mp4", "poster": "assets/video/restauranterp.jpg"},
 # or
 "video": {"youtube": "VIDEO_ID"},
+# upright (4:5) video:
+"video": {"file": "assets/video/pharmacyflow.mp4", "poster": "assets/video/pharmacyflow.jpg", "portrait": True},
 ```
 
 | Page | Screenshot folder | Has screenshots |
@@ -56,10 +59,11 @@ Use `"shots_kind": "desktop"` for wide screens and `"phone"` for mobile screens.
 | RestaurantERP | `assets/screens/restauranterp/` | yes (12, from the demo data) |
 | EduFlowERP | `assets/screens/eduflowerp/` | yes (10) |
 | MedFlowERP | `assets/screens/medflowerp/` | yes (10, from the demo hospital) |
+| PharmacyFlow | `assets/screens/pharmacyflow/` | yes (12, from a demo medical store with a month of sample bills) |
 | Cyber Coins Adventure | `assets/screens/cyber-coins-adventure/` | yes (6) |
 | Bat Force Strikes | `assets/screens/bat-force-strikes/` | yes (6) |
 
-Cyber Coins Adventure has its YouTube trailer; the other pages still show the video placeholder. Run `python3 build.py` after any change.
+Cyber Coins Adventure has its YouTube trailer and PharmacyFlow has its 4:5 ad video (`assets/video/pharmacyflow.mp4`, set `"portrait": True` for an upright video); the other pages still show the video placeholder. Run `python3 build.py` after any change.
 
 ## Logo files (`assets/img/`)
 

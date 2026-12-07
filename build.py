@@ -21,6 +21,7 @@ ICONS = {
     "rest": '<path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 21V3c-2.5 1-4 4-4 8h4"/>',
     "edu": '<path d="M2 9l10-5 10 5-10 5zM6 11v5c3 2.5 9 2.5 12 0v-5"/>',
     "med": '<path d="M3 12h4l2-5 4 10 2-5h6"/>',
+    "pharm": '<path d="M10.5 20.5a5 5 0 0 1-7-7l6-6a5 5 0 0 1 7 7z"/><path d="M8.5 8.5l7 7"/>',
     "custom": '<path d="M8 8l-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/>',
     "idea": '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/>',
     "design": '<rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 9v9"/>',
@@ -408,13 +409,14 @@ def video_block(pg, p, r="../"):
         media = (f'<div class="ph ph-video"><span class="ph-icon">{PLAY}</span>'
                  f'{pg.s("ph.video", ("Video coming soon", "ویڈیو جلد آ رہی ہے"), tag="b")}'
                  f'{pg.s("ph.video.sub", ("A walkthrough of the product will appear here.", "یہاں پروڈکٹ کی تفصیلی ویڈیو دکھائی جائے گی۔"), tag="small")}</div>')
+    portrait = " video-portrait" if v and v.get("portrait") else ""
     return f'''<section id="video">
   <div class="wrap">
     <div class="sec-head">
       {pg.s("v.eyebrow", ("Video", "ویڈیو"), cls="eyebrow")}
       {pg.s("v.title", ("See it in action.", "اسے چلتا ہوا دیکھیں۔"), tag="h2")}
     </div>
-    <div class="video-frame">{media}</div>
+    <div class="video-frame{portrait}">{media}</div>
   </div>
 </section>'''
 
@@ -668,7 +670,7 @@ def main():
     home_ur.update(json.loads((ROOT / "src/home.ur.json").read_text()))
     (OUT / "index.html").write_text(layout(
         "", f"{SITE} | ERP software, games and custom software",
-        "TechFlow Minds builds TradeFlowERP, RestaurantERP, EduFlowERP and MedFlowERP, plus games and custom software.",
+        "TechFlow Minds builds TradeFlowERP, RestaurantERP, EduFlowERP, MedFlowERP and PharmacyFlow, plus games and custom software.",
         home, home_ur))
 
     for p in C.PRODUCTS:

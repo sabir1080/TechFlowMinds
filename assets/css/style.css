@@ -95,6 +95,7 @@ html[dir="rtl"] .pill{font-family:var(--f-urdu);font-size:12px;padding-block:3px
 .c-rest{background:rgba(240,164,88,.16);color:#F5B678}
 .c-edu{background:rgba(120,160,255,.16);color:#9DB8FF}
 .c-hos{background:rgba(255,110,130,.15);color:#FF9AA8}
+.c-pharm{background:rgba(110,231,160,.15);color:#86EFAC}
 .c-cus{background:rgba(255,255,255,.08);color:#E9F4F2}
 @media (max-width:900px){.hero .wrap{grid-template-columns:1fr;padding-block:64px 72px;gap:40px}}
 
@@ -125,7 +126,8 @@ html[dir="rtl"] .card .tag{font-family:var(--f-urdu);text-transform:none;letter-
 .i-rest{background:color-mix(in srgb,var(--warm) 16%,transparent);color:var(--warm)}
 .i-edu{background:color-mix(in srgb,#5B7FE0 16%,transparent);color:#5B7FE0}
 .i-hos,.i-med{background:color-mix(in srgb,#E0566B 15%,transparent);color:#E0566B}
-.card.custom{background:var(--hero);color:var(--hero-ink);border-color:transparent;overflow:hidden}
+.i-pharm{background:color-mix(in srgb,#16A34A 15%,transparent);color:#16A34A}
+.card.custom{grid-column:span 6;background:var(--hero);color:var(--hero-ink);border-color:transparent;overflow:hidden}
 .card.custom p{color:var(--hero-muted)}
 .card.custom .tag{color:#F6C08A}
 .card.custom .more{color:#7FE0D5}
@@ -214,6 +216,7 @@ footer a:hover{color:var(--hero-ink)}
 .pa-rest{--pa:#B8611A;--pa-hero:#F5B678}
 .pa-edu{--pa:#4562CF;--pa-hero:#9DB8FF}
 .pa-med{--pa:#C2364F;--pa-hero:#FF9AA8}
+.pa-pharm{--pa:#15803D;--pa-hero:#86EFAC}
 .pa-custom{--pa:#9A6A14;--pa-hero:#F6C08A}
 .pa-game1{--pa:#B0257A;--pa-hero:#FF7AC6;--flow-warm:255,62,165}
 .pa-game2{--pa:#C23B26;--pa-hero:#FF8E7A;--flow-warm:255,107,87}
@@ -222,6 +225,7 @@ footer a:hover{color:var(--hero-ink)}
   :root:not([data-theme="light"]) .pa-rest{--pa:#F5B678}
   :root:not([data-theme="light"]) .pa-edu{--pa:#9DB8FF}
   :root:not([data-theme="light"]) .pa-med{--pa:#FF9AA8}
+  :root:not([data-theme="light"]) .pa-pharm{--pa:#86EFAC}
   :root:not([data-theme="light"]) .pa-custom{--pa:#F6C08A}
   :root:not([data-theme="light"]) .pa-game1{--pa:#FF7AC6}
   :root:not([data-theme="light"]) .pa-game2{--pa:#FF8E7A}
@@ -230,6 +234,7 @@ footer a:hover{color:var(--hero-ink)}
 :root[data-theme="dark"] .pa-rest{--pa:#F5B678}
 :root[data-theme="dark"] .pa-edu{--pa:#9DB8FF}
 :root[data-theme="dark"] .pa-med{--pa:#FF9AA8}
+:root[data-theme="dark"] .pa-pharm{--pa:#86EFAC}
 :root[data-theme="dark"] .pa-custom{--pa:#F6C08A}
 :root[data-theme="dark"] .pa-game1{--pa:#FF7AC6}
 :root[data-theme="dark"] .pa-game2{--pa:#FF8E7A}
@@ -342,6 +347,8 @@ html[dir="rtl"] .ideaflow b{font-family:var(--f-urdu)}
 .video-frame{max-width:960px;border-radius:18px;overflow:hidden;background:var(--surface);box-shadow:0 30px 70px -40px rgba(0,0,0,.5)}
 .video-frame video,.video-frame iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:#000}
 .video-frame .ph{border-radius:18px;padding:32px}
+.video-frame.video-portrait{max-width:480px;margin-inline:auto}
+.video-frame.video-portrait video{aspect-ratio:4/5}
 .ph-video .ph-icon{width:72px;height:72px}
 .ph-video .ph-icon svg{width:30px;height:30px}
 
