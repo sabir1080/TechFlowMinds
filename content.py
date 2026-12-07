@@ -42,7 +42,7 @@ PRODUCTS = [
     # Source: sabir1080/tradeflow-erp-saas README (features implemented in code) and the
     # screenshots from sabir1080/TradeFlow-website.
     {
-        "key": "trade", "video": None,
+        "key": "trade", "video": {"file": "assets/video/tradeflowerp.mp4", "poster": "assets/video/tradeflowerp.jpg", "portrait": True},
         # Render service "tradeflow_demo"; its README keeps the login private.
         "demo": {"url": "https://tradeflow-demo.onrender.com/",
                  "login": ("Ask us on WhatsApp for a demo login.", "ڈیمو لاگ اِن کے لیے واٹس ایپ پر رابطہ کریں۔"),
@@ -122,7 +122,7 @@ PRODUCTS = [
     },
     # Source: sabir1080/RestaurantERP README phases 1-10 (all marked done) and docs/USER_GUIDE.md.
     {
-        "key": "rest", "video": None, "slug": "restauranterp", "name": "RestaurantERP", "status": "live",
+        "key": "rest", "video": {"file": "assets/video/restauranterp.mp4", "poster": "assets/video/restauranterp.jpg", "portrait": True}, "slug": "restauranterp", "name": "RestaurantERP", "status": "live",
         "tag": ("Restaurants & food businesses", "ریسٹورنٹ اور فوڈ بزنس"),
         "title": ("From order to kitchen to cash, in one flow.", "آرڈر سے کچن اور کیش تک، سب ایک ہی بہاؤ میں۔"),
         "lede": ("RestaurantERP is built for Pakistani restaurants: a fast POS, kitchen screens, recipe-based stock, delivery riders, live Foodpanda orders, FBR invoice registration and automatic accounts, for one branch or many. Screens work in English and Urdu.",
@@ -205,7 +205,7 @@ PRODUCTS = [
     },
     # Source: sabir1080/SchoolMS README (roadmap items marked done) and its manual screenshots.
     {
-        "key": "edu", "video": None,
+        "key": "edu", "video": {"file": "assets/video/eduflowerp.mp4", "poster": "assets/video/eduflowerp.jpg", "portrait": True},
         # Render static site "schoolms-web"; demo institute from SchoolMS seed_demo.
         "demo": {"url": "https://schoolms-web-vzpe.onrender.com/login/?code=demo",
                  "login": ("Demo login: institute code demo, username admin, password demo1234.",
@@ -277,7 +277,7 @@ PRODUCTS = [
     # Source: sabir1080/MedFlowERP README ("What's inside") and its seed demo hospital; screenshots
     # captured from MedFlowERP running locally with that demo data plus sample patients, tokens and bills.
     {
-        "key": "med", "video": None,
+        "key": "med", "video": {"file": "assets/video/medflowerp.mp4", "poster": "assets/video/medflowerp.jpg", "portrait": True},
         # Render services "medflowerp-web" / "medflowerp-api"; demo hospital from the seed.
         "demo": {"url": "https://medflowerp-web.onrender.com/login",
                  "login": ("Ask us on WhatsApp for a demo login.", "ڈیمو لاگ اِن کے لیے واٹس ایپ پر رابطہ کریں۔"),
