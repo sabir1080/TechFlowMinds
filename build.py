@@ -139,6 +139,7 @@ def layout(r, title, desc, body, ur, page_class=""):
 <a class="wa-float" {wa_attrs()} target="_blank" rel="noopener" aria-label="Chat on WhatsApp">{WA_ICON}<span data-i18n="c.chat">Chat on WhatsApp</span></a>
 <script type="application/json" id="i18n-ur">{json.dumps(ur, ensure_ascii=False)}</script>
 <script src="{r}assets/js/main.js"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{"token": "6cb3620420ee449593db2e0eac2b183d"}}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
 '''
