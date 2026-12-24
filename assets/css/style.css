@@ -393,3 +393,15 @@ html[dir="rtl"] .copy-email{font-family:var(--f-urdu)}
 .price-out{background:transparent;color:var(--accent);border:1.5px solid var(--accent)}
 .price-out:hover{background:var(--soft)}
 @media (max-width:900px){.prices{grid-template-columns:1fr;max-width:480px;margin-inline:auto}}
+
+/* ---- Downloads (PDF / PNG sheets) ---- */
+.docs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.doc{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.doc-pic{display:block;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.doc-pic img{display:block;width:100%;height:auto}
+.doc h3{font-size:19px;margin-top:6px}
+html[dir="rtl"] .doc h3{line-height:1.9}
+.doc p{color:var(--muted);font-size:15px}
+.doc-links{display:flex;gap:10px;margin-top:auto;padding-top:8px}
+@media (max-width:900px){.docs{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.docs{grid-template-columns:1fr}}
