@@ -42,7 +42,10 @@ PRODUCTS = [
     # Source: sabir1080/tradeflow-erp-saas README (features implemented in code) and the
     # screenshots from sabir1080/TradeFlow-website.
     {
-        "key": "trade", "video": {"file": "assets/video/tradeflowerp.mp4", "poster": "assets/video/tradeflowerp.jpg", "portrait": True},
+        "key": "trade", "video": {"file": "assets/video/tradeflowerp.mp4", "poster": "assets/video/tradeflowerp.jpg", "portrait": True,
+                  "label": ("Full tour (Urdu, 2 minutes)", "مکمل تعارف (اردو، 2 منٹ)")},
+        "ad": {"file": "assets/video/tradeflowerp-ad-40s-en.mp4", "poster": "assets/video/tradeflowerp-ad-40s-en.jpg",
+               "label": ("Quick look (English, 40 seconds)", "مختصر جھلک (انگریزی، 40 سیکنڈ)")},
         # Render service "tradeflow_demo"; its README keeps the login private.
         "demo": {"url": "https://tradeflow-demo.onrender.com/",
                  "login": ("Ask us on WhatsApp for a demo login.", "ڈیمو لاگ اِن کے لیے واٹس ایپ پر رابطہ کریں۔"),
@@ -122,7 +125,10 @@ PRODUCTS = [
     },
     # Source: sabir1080/RestaurantERP README phases 1-10 (all marked done) and docs/USER_GUIDE.md.
     {
-        "key": "rest", "video": {"file": "assets/video/restauranterp.mp4", "poster": "assets/video/restauranterp.jpg", "portrait": True}, "slug": "restauranterp", "name": "RestaurantERP", "status": "live",
+        "key": "rest", "video": {"file": "assets/video/restauranterp.mp4", "poster": "assets/video/restauranterp.jpg", "portrait": True,
+                  "label": ("Full tour (Urdu, 2 minutes)", "مکمل تعارف (اردو، 2 منٹ)")},
+        "ad": {"file": "assets/video/restauranterp-ad-40s-en.mp4", "poster": "assets/video/restauranterp-ad-40s-en.jpg",
+               "label": ("Quick look (English, 40 seconds)", "مختصر جھلک (انگریزی، 40 سیکنڈ)")}, "slug": "restauranterp", "name": "RestaurantERP", "status": "live",
         "tag": ("Restaurants & food businesses", "ریسٹورنٹ اور فوڈ بزنس"),
         "title": ("From order to kitchen to cash, in one flow.", "آرڈر سے کچن اور کیش تک، سب ایک ہی بہاؤ میں۔"),
         "lede": ("RestaurantERP is built for Pakistani restaurants: a fast POS, kitchen screens, recipe-based stock, delivery riders, live Foodpanda orders, FBR invoice registration and automatic accounts, for one branch or many. Screens work in English and Urdu.",
@@ -205,7 +211,10 @@ PRODUCTS = [
     },
     # Source: sabir1080/SchoolMS README (roadmap items marked done) and its manual screenshots.
     {
-        "key": "edu", "video": {"file": "assets/video/eduflowerp.mp4", "poster": "assets/video/eduflowerp.jpg", "portrait": True},
+        "key": "edu", "video": {"file": "assets/video/eduflowerp.mp4", "poster": "assets/video/eduflowerp.jpg", "portrait": True,
+                  "label": ("Full tour (Urdu, 2 minutes)", "مکمل تعارف (اردو، 2 منٹ)")},
+        "ad": {"file": "assets/video/eduflowerp-ad-40s-en.mp4", "poster": "assets/video/eduflowerp-ad-40s-en.jpg",
+               "label": ("Quick look (English, 40 seconds)", "مختصر جھلک (انگریزی، 40 سیکنڈ)")},
         # Render static site "schoolms-web"; demo institute from SchoolMS seed_demo.
         "demo": {"url": "https://schoolms-web-vzpe.onrender.com/login/?code=demo",
                  "login": ("Demo login: institute code demo, username admin, password demo1234.",
@@ -277,7 +286,10 @@ PRODUCTS = [
     # Source: sabir1080/MedFlowERP README ("What's inside") and its seed demo hospital; screenshots
     # captured from MedFlowERP running locally with that demo data plus sample patients, tokens and bills.
     {
-        "key": "med", "video": {"file": "assets/video/medflowerp.mp4", "poster": "assets/video/medflowerp.jpg", "portrait": True},
+        "key": "med", "video": {"file": "assets/video/medflowerp.mp4", "poster": "assets/video/medflowerp.jpg", "portrait": True,
+                  "label": ("Full tour (Urdu, 2 minutes)", "مکمل تعارف (اردو، 2 منٹ)")},
+        "ad": {"file": "assets/video/medflowerp-ad-40s-en.mp4", "poster": "assets/video/medflowerp-ad-40s-en.jpg",
+               "label": ("Quick look (English, 40 seconds)", "مختصر جھلک (انگریزی، 40 سیکنڈ)")},
         # Render services "medflowerp-web" / "medflowerp-api"; demo hospital from the seed.
         "demo": {"url": "https://medflowerp-web.onrender.com/login",
                  "login": ("Ask us on WhatsApp for a demo login.", "ڈیمو لاگ اِن کے لیے واٹس ایپ پر رابطہ کریں۔"),
@@ -363,8 +375,8 @@ PRODUCTS = [
         "key": "pharm", "slug": "pharmacyflow", "name": "PharmacyFlow", "status": "live",
         "video": {"file": "assets/video/pharmacyflow.mp4", "poster": "assets/video/pharmacyflow.jpg", "portrait": True,
                   "label": ("Full tour (Urdu, 2 minutes)", "مکمل تعارف (اردو، 2 منٹ)")},
-        "ad": {"file": "assets/video/pharmacyflow-ad-en.mp4", "poster": "assets/video/pharmacyflow-ad-en.jpg",
-               "label": ("Quick look (English, 30 seconds)", "مختصر جھلک (انگریزی، 30 سیکنڈ)")},
+        "ad": {"file": "assets/video/pharmacyflow-ad-40s-en.mp4", "poster": "assets/video/pharmacyflow-ad-40s-en.jpg",
+               "label": ("Quick look (English, 40 seconds)", "مختصر جھلک (انگریزی، 40 سیکنڈ)")},
         "tag": ("Pharmacies & medical stores", "فارمیسی اور میڈیکل اسٹور"),
         "title": ("Billing, stock, expiry and udhaar for your medical store.", "میڈیکل اسٹور کی بلنگ، اسٹاک، ایکسپائری اور اُدھار، ایک جگہ۔"),
         "lede": ("PharmacyFlow runs the counter, stock and expiry, distributor purchases, udhaar khata, staff and profit reports for Pakistani pharmacies and medical stores. It comes with 21,000+ DRAP-registered medicines ready to add, and runs on the cloud, on the shop computer without internet, or on an Android phone.",
