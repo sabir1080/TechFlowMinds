@@ -411,13 +411,20 @@ def video_block(pg, p, r="../"):
                  f'{pg.s("ph.video", ("Video coming soon", "ویڈیو جلد آ رہی ہے"), tag="b")}'
                  f'{pg.s("ph.video.sub", ("A walkthrough of the product will appear here.", "یہاں پروڈکٹ کی تفصیلی ویڈیو دکھائی جائے گی۔"), tag="small")}</div>')
     portrait = " video-portrait" if v and v.get("portrait") else ""
+    frames = f'<div class="video-frame{portrait}">{media}</div>'
+    ad = p.get("ad")  # a second, short upright video shown next to the main one
+    if ad:
+        frames = f'''<div class="video-pair">
+      <figure><div class="video-frame video-portrait"><video controls preload="metadata" playsinline poster="{r}{ad["poster"]}"><source src="{r}{ad["file"]}" type="video/mp4"></video></div>{pg.s("v.ad", ad["label"], tag="figcaption")}</figure>
+      <figure>{frames}{pg.s("v.main", v["label"], tag="figcaption")}</figure>
+    </div>'''
     return f'''<section id="video">
   <div class="wrap">
     <div class="sec-head">
       {pg.s("v.eyebrow", ("Video", "ویڈیو"), cls="eyebrow")}
       {pg.s("v.title", ("See it in action.", "اسے چلتا ہوا دیکھیں۔"), tag="h2")}
     </div>
-    <div class="video-frame{portrait}">{media}</div>
+    {frames}
   </div>
 </section>'''
 

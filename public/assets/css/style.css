@@ -349,6 +349,10 @@ html[dir="rtl"] .ideaflow b{font-family:var(--f-urdu)}
 .video-frame .ph{border-radius:18px;padding:32px}
 .video-frame.video-portrait{max-width:480px;margin-inline:auto}
 .video-frame.video-portrait video{aspect-ratio:4/5}
+.video-pair{display:grid;grid-template-columns:1fr 1fr;gap:32px;max-width:900px;margin-inline:auto}
+.video-pair figure{margin:0;min-width:0}
+.video-pair figcaption{margin-top:14px;text-align:center;font-weight:600}
+@media (max-width:700px){.video-pair{grid-template-columns:1fr;gap:28px}}
 .ph-video .ph-icon{width:72px;height:72px}
 .ph-video .ph-icon svg{width:30px;height:30px}
 

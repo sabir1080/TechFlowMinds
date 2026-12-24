@@ -361,7 +361,10 @@ PRODUCTS = [
     # (sample medicines, bills and customers, not a real shop's data).
     {
         "key": "pharm", "slug": "pharmacyflow", "name": "PharmacyFlow", "status": "live",
-        "video": {"file": "assets/video/pharmacyflow.mp4", "poster": "assets/video/pharmacyflow.jpg", "portrait": True},
+        "video": {"file": "assets/video/pharmacyflow.mp4", "poster": "assets/video/pharmacyflow.jpg", "portrait": True,
+                  "label": ("Full tour (Urdu, 2 minutes)", "مکمل تعارف (اردو، 2 منٹ)")},
+        "ad": {"file": "assets/video/pharmacyflow-ad-en.mp4", "poster": "assets/video/pharmacyflow-ad-en.jpg",
+               "label": ("Quick look (English, 30 seconds)", "مختصر جھلک (انگریزی، 30 سیکنڈ)")},
         "tag": ("Pharmacies & medical stores", "فارمیسی اور میڈیکل اسٹور"),
         "title": ("Billing, stock, expiry and udhaar for your medical store.", "میڈیکل اسٹور کی بلنگ، اسٹاک، ایکسپائری اور اُدھار، ایک جگہ۔"),
         "lede": ("PharmacyFlow runs the counter, stock and expiry, distributor purchases, udhaar khata, staff and profit reports for Pakistani pharmacies and medical stores. It comes with 21,000+ DRAP-registered medicines ready to add, and runs on the cloud, on the shop computer without internet, or on an Android phone.",

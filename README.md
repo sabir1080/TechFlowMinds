@@ -55,7 +55,9 @@ Use `"shots_kind": "desktop"` for wide screens and `"phone"` for mobile screens.
 # or
 "video": {"youtube": "VIDEO_ID"},
 # upright (4:5) video:
-"video": {"file": "assets/video/pharmacyflow.mp4", "poster": "assets/video/pharmacyflow.jpg", "portrait": True},
+"video": {"file": "assets/video/pharmacyflow.mp4", "poster": "assets/video/pharmacyflow.jpg", "portrait": True, "label": ("English", "Urdu")},
+# a second, short upright video next to it (both then need a "label"):
+"ad": {"file": "assets/video/pharmacyflow-ad-en.mp4", "poster": "assets/video/pharmacyflow-ad-en.jpg", "label": ("English", "Urdu")},
 ```
 
 | Page | Screenshot folder | Has screenshots |
