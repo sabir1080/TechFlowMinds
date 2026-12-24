@@ -2,16 +2,21 @@
 
 Company website and product showcase for **TechFlow Minds**.
 
-| Product | Page |
-|---|---|
-| TradeFlowERP (trading & distribution) | `public/products/tradeflowerp.html` |
-| RestaurantERP (restaurants & cafés) | `public/products/restauranterp.html` |
-| EduFlowERP (schools & colleges) | `public/products/eduflowerp.html` |
-| MedFlowERP (hospitals & clinics) | `public/products/medflowerp.html` |
-| PharmacyFlow (pharmacies & medical stores) | `public/products/pharmacyflow.html` |
-| Custom Software | `public/products/custom-software.html` |
-| Cyber Coins Adventure (game) | `public/games/cyber-coins-adventure.html` |
-| Bat Force Strikes (game) | `public/games/bat-force-strikes.html` |
+Live: **https://techflowminds.com** · WhatsApp [0345 323 1545](https://wa.me/923453231545) · techflowminds@gmail.com
+
+## Products
+
+| Product | For | Main strengths |
+|---|---|---|
+| [PharmacyFlow](https://techflowminds.com/products/pharmacyflow.html) | Pharmacies, medical stores | 21,000+ DRAP medicines ready, expiry-first billing, items filled from a photo of the box, PIN on every change, udhaar khata, billing without internet, Roman Urdu / English |
+| [RestaurantERP](https://techflowminds.com/products/restauranterp.html) | Restaurants, cafés, fast food | Manager PIN on discounts, voids and refunds, tickets per kitchen station, recipe-based food cost, delivery and Foodpanda, 19 reports, Urdu / English |
+| [EduFlowERP](https://techflowminds.com/products/eduflowerp.html) | Schools, colleges, academies | Bulk fee bills and online payment, attendance, report cards, parent and student portals, payroll, 30-day recycle bin |
+| [TradeFlowERP](https://techflowminds.com/products/tradeflowerp.html) | Traders, distributors, retail | Double-entry accounts from every bill, several warehouses, POS, salesmen, returns and reversals with an audit log, several businesses |
+| [MedFlowERP](https://techflowminds.com/products/medflowerp.html) | Hospitals, clinics | Tokens and TV queue, Urdu prescriptions, pharmacy, lab with QR reports, wards and running bill, Sehat Card and panels, works offline |
+| [Custom Software](https://techflowminds.com/products/custom-software.html) | Any business | Web apps, mobile apps and AI tools built to order |
+| [Cyber Coins Adventure](https://techflowminds.com/games/cyber-coins-adventure.html), [Bat Force Strikes](https://techflowminds.com/games/bat-force-strikes.html) | Players | Games by TechFlow Minds |
+
+Each product page is generated from `content.py` into `public/products/<slug>.html` (games: `public/games/`).
 
 Every page has an **English / اردو** toggle (Urdu switches the page to right-to-left with a Nastaliq font), works in light and dark mode, and is responsive down to phone width.
 
@@ -63,7 +68,7 @@ Use `"shots_kind": "desktop"` for wide screens and `"phone"` for mobile screens.
 | Cyber Coins Adventure | `assets/screens/cyber-coins-adventure/` | yes (6) |
 | Bat Force Strikes | `assets/screens/bat-force-strikes/` | yes (6) |
 
-Cyber Coins Adventure has its YouTube trailer and PharmacyFlow has its 4:5 ad video (`assets/video/pharmacyflow.mp4`, set `"portrait": True` for an upright video); the other pages still show the video placeholder. Run `python3 build.py` after any change.
+A page without a `video` entry shows the video placeholder; set `"portrait": True` for an upright video. Run `python3 build.py` after any change.
 
 ## Logo files (`assets/img/`)
 
@@ -107,4 +112,4 @@ Live at **https://techflowminds.com** (`www.techflowminds.com` redirects to it).
 ## Not done yet
 
 - Forms open WhatsApp (+92 345 3231545) with the visitor's message filled in; the site has no backend.
-- Bat Force Strikes screenshots and most videos still use placeholders (see above).
+- Bat Force Strikes has no video yet, so its page shows the placeholder.
