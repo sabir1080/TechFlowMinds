@@ -455,6 +455,48 @@ def gallery(pg, p):
 </section>'''
 
 
+DOCS = [
+    # (file part after "<Product>-", title, description)
+    ("Strengths-English", ("Main strengths", "نمایاں خوبیاں (انگریزی)"),
+     ("What the product does best, on one page, in English.", "پروڈکٹ کی بہترین سہولیات ایک صفحے پر، انگریزی میں۔")),
+    ("Khoobiyan", ("Main strengths in Roman Urdu", "نمایاں خوبیاں (رومن اردو)"),
+     ("The same page in Roman Urdu, easy to share on WhatsApp.", "یہی صفحہ رومن اردو میں، واٹس ایپ پر بھیجنا آسان۔")),
+    ("Technical-Information", ("Technical information", "تکنیکی معلومات"),
+     ("How it is built, hosted, secured and backed up, in English.", "سافٹ ویئر کیسے بنا ہے، کہاں چلتا ہے، سیکیورٹی اور بیک اپ۔ انگریزی میں۔")),
+]
+
+
+def docs_block(pg, p):
+    """Download cards for the PDF and PNG sheets in assets/docs/<slug>/."""
+    cards = []
+    for i, (part, title, desc) in enumerate(DOCS, 1):
+        name = f"{p['name']}-{part}"
+        if not (ROOT / "assets/docs" / p["slug"] / f"{name}.pdf").exists():
+            continue
+        base = f"../assets/docs/{p['slug']}/{name}"
+        links = "".join(
+            f'<a class="btn price-out" href="{base}.{ext}" download aria-label="{html.escape(p["name"] + " " + title[0])}, {ext.upper()}">'
+            f'<span class="latin">{ext.upper()}</span> <span aria-hidden="true">↓</span></a>' for ext in ("pdf", "png"))
+        cards.append(f'''<article class="doc">
+      <a class="doc-pic" href="{base}.pdf" target="_blank" rel="noopener"><img src="{base}-thumb.webp" width="480" height="340" alt="{html.escape(p["name"] + ": " + title[0])}" loading="lazy"></a>
+      {pg.s(f"doc{i}.t", title, tag="h3")}
+      {pg.s(f"doc{i}.d", desc, tag="p")}
+      <div class="doc-links">{links}</div>
+    </article>''')
+    if not cards:
+        return ""
+    return f'''<section id="downloads">
+  <div class="wrap">
+    <div class="sec-head">
+      {pg.s("dl.eyebrow", ("Downloads", "ڈاؤن لوڈ"), cls="eyebrow")}
+      {pg.s("dl.title", ("Read it later or share it.", "بعد میں پڑھیں یا کسی کو بھیجیں۔"), tag="h2")}
+      {pg.s("dl.sub", ("Free to download as a PDF or a picture.", "پی ڈی ایف یا تصویر کی صورت میں مفت ڈاؤن لوڈ کریں۔"), tag="p")}
+    </div>
+    <div class="docs">{"".join(cards)}</div>
+  </div>
+</section>'''
+
+
 def soon_page(p):
     pg = Page()
     hero = f'''<section class="hero phero" style="padding:0">
@@ -524,6 +566,7 @@ def product_page(p):
         pricing_block(pg, p),
         video_block(pg, p),
         gallery(pg, p),
+        docs_block(pg, p),
         who_block(pg, p["who"], p["who_title"]),
         contact_block(pg, p["name"]),
         others_block(pg, p["slug"]),
