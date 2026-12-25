@@ -42,11 +42,11 @@ PRODUCTS = [
     # Source: sabir1080/tradeflow-erp-saas README (features implemented in code) and the
     # screenshots from sabir1080/TradeFlow-website.
     {
-        "key": "trade", "video": {"file": "assets/video/tradeflowerp.mp4", "poster": "assets/video/tradeflowerp.jpg", "portrait": True,
+        "key": "trade", "video": {"file": "assets/video/tradeflowerp-2.mp4", "poster": "assets/video/tradeflowerp-2.jpg", "portrait": True,
                   "label": ("Full tour (Urdu, 2 minutes)", "مکمل تعارف (اردو، 2 منٹ)")},
         "presenter": {"file": "assets/video/tradeflowerp-presenter-ur.mp4", "poster": "assets/video/tradeflowerp-presenter-ur.jpg", "tall": True,
                       "label": ("Meet the product with our presenter (Urdu, 1 minute)", "پریزینٹر کے ساتھ مکمل تعارف (اردو، 1 منٹ)")},
-        "ad": {"file": "assets/video/tradeflowerp-ad-40s-en.mp4", "poster": "assets/video/tradeflowerp-ad-40s-en.jpg",
+        "ad": {"file": "assets/video/tradeflowerp-ad-40s-en-2.mp4", "poster": "assets/video/tradeflowerp-ad-40s-en-2.jpg",
                "label": ("Quick look (English, 40 seconds)", "مختصر جھلک (انگریزی، 40 سیکنڈ)")},
         # The owner replaced the live demo with a 14-day free trial on 2026-12-25.
         "trial": 14, "slug": "tradeflowerp", "name": "TradeFlowERP", "status": "live",
