@@ -137,3 +137,10 @@
   for (var j = 0; j < 120; j++) step();
   (function loop() { step(); requestAnimationFrame(loop); })();
 })();
+
+/* Only one video plays at a time: starting one pauses the others ("play" does not bubble, so listen in capture) */
+document.addEventListener("play", function (e) {
+  document.querySelectorAll("video, audio").forEach(function (m) {
+    if (m !== e.target && !m.paused) m.pause();
+  });
+}, true);
