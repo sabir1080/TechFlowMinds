@@ -756,9 +756,13 @@ def main():
         art = m.group(1) if m else ""
         set_topic(g["name"])
         (OUT / "games" / f'{g["slug"]}.html').write_text(game_page(g, art))
-    # Cloudflare redirects, so links shared under an old page name keep working.
-    (OUT / "_redirects").write_text("".join(
-        f"/{old}{ext} /{new} 301\n" for old, new in C.MOVED_PAGES.items() for ext in ("", ".html")))
+    # A small page at each old address sends visitors on, so links shared earlier keep working.
+    for old, new in C.MOVED_PAGES.items():
+        (OUT / f"{old}.html").write_text(
+            f'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>{SITE}</title>'
+            f'<meta name="robots" content="noindex"><link rel="canonical" href="https://techflowminds.com/{new}.html">'
+            f'<meta http-equiv="refresh" content="0; url=/{new}.html"></head>'
+            f'<body><a href="/{new}.html">This page has moved</a></body></html>\n')
     print("Built", sum(1 for _ in OUT.rglob("*.html")), "pages into", OUT)
 
 
