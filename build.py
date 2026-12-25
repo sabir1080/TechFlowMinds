@@ -56,7 +56,7 @@ def cell(pg, key, v):
     return html.escape(v)
 
 
-def header(r):
+def header(r, cta=""):
     links = [
         (f"{r}index.html#products", "nav.products", "Products"),
         (f"{r}index.html#games", "nav.games", "Games"),
@@ -79,7 +79,7 @@ def header(r):
         <button type="button" id="lang-en" data-l="en" aria-pressed="true">English</button>
         <button type="button" id="lang-ur" data-l="ur" aria-pressed="false">اردو</button>
       </div>
-      <a class="btn btn-primary" href="#contact" data-i18n="nav.demo">Book a demo</a>
+      {cta or '<a class="btn btn-primary" href="#contact" data-i18n="nav.demo">Book a demo</a>'}
     </div>
   </div>
 </header>'''
@@ -103,7 +103,7 @@ def footer(r):
 </footer>'''
 
 
-def layout(r, title, desc, body, ur, page_class=""):
+def layout(r, title, desc, body, ur, page_class="", nav_cta=""):
     return f'''<!doctype html>
 <html lang="en" dir="ltr">
 <head>
@@ -131,7 +131,7 @@ def layout(r, title, desc, body, ur, page_class=""):
 <link rel="stylesheet" href="{r}assets/css/style.css">
 </head>
 <body class="{page_class}">
-{header(r)}
+{header(r, nav_cta)}
 <main id="top">
 {body}
 </main>
@@ -222,17 +222,22 @@ def reach(pg):
       <button type="button" class="copy-email" data-copy="{c["email"]}"><span data-i18n="c.copy">Copy email address</span></button>'''
 
 
-def contact_block(pg, preset):
+def contact_block(pg, preset, trial=0):
     opts = "".join(
         f'<option{" selected" if n == preset else ""}>{html.escape(n)}</option>' for n in C.ALL_PRODUCT_NAMES
     )
-    steps = "".join(f'<li><b>{i}</b>{pg.s(f"c.a{i}", C.CONTACT_AFTER[i-1])}</li>' for i in (1, 2, 3))
+    after = list(C.CONTACT_AFTER)
+    sub = ("Tell us which product you need and we will set up a free demo.", "بتائیں کون سی پروڈکٹ چاہیے، ہم مفت ڈیمو کا انتظام کریں گے۔")
+    if trial:
+        after[1] = (f"We set up your {trial}-day free trial and show you how it works.", f"ہم آپ کا {trial} دن کا مفت ٹرائل شروع کر کے استعمال کا طریقہ دکھائیں گے۔")
+        sub = (f"Send us your number and we will start your {trial}-day free trial.", f"اپنا نمبر بھیجیں، ہم آپ کا {trial} دن کا مفت ٹرائل شروع کر دیں گے۔")
+    steps = "".join(f'<li><b>{i}</b>{pg.s(f"c.a{i}", after[i-1])}</li>' for i in (1, 2, 3))
     return f'''<section id="contact">
   <div class="wrap contact-grid">
     <div class="sec-head" style="margin:0">
       {pg.s("c.eyebrow", ("Contact", "رابطہ"), cls="eyebrow")}
       {pg.s("c.title", ("See it working with your own data.", "اپنے ڈیٹا کے ساتھ چلتا ہوا دیکھیں۔"), tag="h2")}
-      {pg.s("c.sub", ("Tell us which product you need and we will set up a free demo.", "بتائیں کون سی پروڈکٹ چاہیے، ہم مفت ڈیمو کا انتظام کریں گے۔"), tag="p")}
+      {pg.s("c.sub", sub, tag="p")}
       <ul class="after">{steps}</ul>
       {reach(pg)}
     </div>
@@ -372,6 +377,12 @@ def who_block(pg, items, title):
 
 
 def demo_line(pg, p):
+    if p.get("trial"):  # a free trial started on WhatsApp instead of an open demo
+        n = p["trial"]
+        ask = (f"I would like to start the {n}-day free trial of {p['name']}.", f"Mujhe {p['name']} ka {n} din ka free trial shuru karna hai.")
+        return (f'<div class="demo-line"><a {wa_attrs(line=ask)} target="_blank" rel="noopener">'
+                f'{pg.s("trial.wa", ("Start your free trial on WhatsApp", "واٹس ایپ پر مفت ٹرائل شروع کریں"))} <span class="arrow">↗</span></a>'
+                f'{pg.s("trial.note", (f"Use the full software free for {n} days. We help you set it up.", f"{n} دن مکمل سافٹ ویئر مفت استعمال کریں۔ سیٹ اپ میں ہم مدد کریں گے۔"), tag="small")}</div>')
     d = p.get("demo")
     if not d:
         return ""
@@ -549,6 +560,10 @@ def product_page(p):
         return soon_page(p)
     pg = Page()
     r = "../"
+    cta, nav_cta = '<span data-i18n="hero.cta1">Book a free demo</span>', ""
+    if p.get("trial"):
+        cta = pg.s("trial.cta", (f"Start {p['trial']}-day free trial", f"{p['trial']} دن کا مفت ٹرائل شروع کریں"))
+        nav_cta = pg.t("trial.nav", "Free trial", "مفت ٹرائل", tag="a", cls="btn btn-primary", attrs=' href="#contact"')
     see_prices = ("\n        " + pg.t("p.seeprices", "See prices", "قیمتیں دیکھیں", tag="a", cls="btn btn-ghost",
                                        attrs=' href="#pricing"')) if p.get("pricing") else ""
     hero = f'''<section class="hero phero" style="padding:0">
@@ -561,7 +576,7 @@ def product_page(p):
       {pg.s("p.title", p["title"], tag="p", cls="ptitle")}
       {pg.s("p.lede", p["lede"], tag="p", cls="lede")}
       <div class="ctas">
-        <a class="btn btn-primary" href="#contact"><span data-i18n="hero.cta1">Book a free demo</span> <span class="arrow">→</span></a>
+        <a class="btn btn-primary" href="#contact">{cta} <span class="arrow">→</span></a>
         <a class="btn btn-ghost" href="#modules" data-i18n="p.seemods">See all modules</a>{see_prices}
       </div>
       {demo_line(pg, p)}
@@ -580,10 +595,10 @@ def product_page(p):
         gallery(pg, p),
         docs_block(pg, p),
         who_block(pg, p["who"], p["who_title"]),
-        contact_block(pg, p["name"]),
+        contact_block(pg, p["name"], p.get("trial", 0)),
         others_block(pg, p["slug"]),
     ] if part)
-    return layout(r, f'{p["name"]} | {SITE}', p["lede"][0], body, pg.ur, f'pa-{p["key"]}')
+    return layout(r, f'{p["name"]} | {SITE}', p["lede"][0], body, pg.ur, f'pa-{p["key"]}', nav_cta)
 
 
 def custom_page():

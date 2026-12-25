@@ -48,10 +48,8 @@ PRODUCTS = [
                       "label": ("Meet the product with our presenter (Urdu, 1 minute)", "پریزینٹر کے ساتھ مکمل تعارف (اردو، 1 منٹ)")},
         "ad": {"file": "assets/video/tradeflowerp-ad-40s-en.mp4", "poster": "assets/video/tradeflowerp-ad-40s-en.jpg",
                "label": ("Quick look (English, 40 seconds)", "مختصر جھلک (انگریزی، 40 سیکنڈ)")},
-        # Render service "tradeflow_demo"; its README keeps the login private.
-        "demo": {"url": "https://tradeflow-demo.onrender.com/",
-                 "login": ("Ask us on WhatsApp for a demo login.", "ڈیمو لاگ اِن کے لیے واٹس ایپ پر رابطہ کریں۔"),
-                 "login_on_whatsapp": True}, "slug": "tradeflowerp", "name": "TradeFlowERP", "status": "live",
+        # The owner replaced the live demo with a 14-day free trial on 2026-12-25.
+        "trial": 14, "slug": "tradeflowerp", "name": "TradeFlowERP", "status": "live",
         "tag": ("Retail & trading", "ریٹیل اور تجارت"),
         "title": ("Stock, sales and accounts, posted to one ledger.", "اسٹاک، سیل اور اکاؤنٹس، سب ایک ہی لیجر میں۔"),
         "lede": ("TradeFlowERP runs inventory across warehouses, a counter POS, purchasing, customers and suppliers, and full double-entry accounting. Every posted document writes a journal entry, so your financial statements always match your stock and sales.",
@@ -78,8 +76,8 @@ PRODUCTS = [
         # set up with; the software itself does not enforce them per package.
         "pricing": {
             "title": ("Simple monthly packages.", "آسان ماہانہ پیکجز۔"),
-            "sub": ("Every package includes a free live demo and help with setup and data entry. Pay yearly and get 2 months free.",
-                    "ہر پیکج کے ساتھ مفت لائیو ڈیمو، اور سیٹ اپ اور ڈیٹا انٹری میں مدد شامل ہے۔ سالانہ ادائیگی پر 2 ماہ مفت۔"),
+            "sub": ("Start with a 14-day free trial. Every package includes help with setup and data entry. Pay yearly and get 2 months free.",
+                    "14 دن کے مفت ٹرائل سے شروع کریں۔ ہر پیکج کے ساتھ سیٹ اپ اور ڈیٹا انٹری میں مدد شامل ہے۔ سالانہ ادائیگی پر 2 ماہ مفت۔"),
             "plans": [
                 {"name": ("Basic", "بیسک"), "price": "3,999", "yearly": "39,990",
                  "for": ("Small shops with one counter", "ایک کاؤنٹر والی چھوٹی دکانیں"),
@@ -158,7 +156,7 @@ PRODUCTS = [
         # Rates from RestaurantERP apps/saas/services.py DEFAULT_PLANS, checked on the live signup page 2026-12-04.
         "pricing": {
             "title": ('Simple monthly packages.', 'آسان ماہانہ پیکجز۔'),
-            "sub": ('Every package includes a free live demo and help with setup.', 'ہر پیکج کے ساتھ مفت لائیو ڈیمو اور سیٹ اپ میں مدد شامل ہے۔'),
+            "sub": ('Start with a 14-day free trial. Every package includes a free live demo and help with setup.', '14 دن کے مفت ٹرائل سے شروع کریں۔ ہر پیکج کے ساتھ مفت لائیو ڈیمو اور سیٹ اپ میں مدد شامل ہے۔'),
             "plans": [
                 {"name": ('Starter', 'اسٹارٹر'), "price": '4,999', "yearly": None,
                  "for": ('One restaurant or café', 'ایک ریسٹورنٹ یا کیفے'),
@@ -250,7 +248,7 @@ PRODUCTS = [
         # Rates from SchoolMS subscriptions plans, checked on the live API (/api/public/plans/) 2026-12-04.
         "pricing": {
             "title": ('Simple monthly packages.', 'آسان ماہانہ پیکجز۔'),
-            "sub": ('Every package includes a free live demo and help with setup. Pay yearly and get 2 months free.', 'ہر پیکج کے ساتھ مفت لائیو ڈیمو اور سیٹ اپ میں مدد شامل ہے۔ سالانہ ادائیگی پر 2 ماہ مفت۔'),
+            "sub": ('Start with a 14-day free trial. Every package includes a free live demo and help with setup. Pay yearly and get 2 months free.', '14 دن کے مفت ٹرائل سے شروع کریں۔ ہر پیکج کے ساتھ مفت لائیو ڈیمو اور سیٹ اپ میں مدد شامل ہے۔ سالانہ ادائیگی پر 2 ماہ مفت۔'),
             "plans": [
                 {"name": ('Basic', 'بیسک'), "price": '3,000', "yearly": '30,000',
                  "for": ('Small schools, tuition and coaching centers', 'چھوٹے اسکول، ٹیوشن اور کوچنگ سینٹرز'),
