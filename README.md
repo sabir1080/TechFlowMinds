@@ -14,7 +14,7 @@ Live: **https://techflowminds.com** · WhatsApp [0345 323 1545](https://wa.me/92
 | [TradeFlowERP](https://techflowminds.com/products/tradeflowerp.html) | Traders, distributors, retail | Double-entry accounts from every bill, several warehouses, POS, salesmen, returns and reversals with an audit log, several businesses |
 | [MedFlowERP](https://techflowminds.com/products/medflowerp.html) | Hospitals, clinics | Tokens and TV queue, Urdu prescriptions, pharmacy, lab with QR reports, wards and running bill, Sehat Card and panels, works offline |
 | [Custom Software](https://techflowminds.com/products/custom-software.html) | Any business | Web apps, mobile apps and AI tools built to order |
-| [Cyber Coins Adventure](https://techflowminds.com/games/cyber-coins-adventure.html), [Bat Force Strikes](https://techflowminds.com/games/bat-force-strikes.html) | Players | Games by TechFlow Minds |
+| [Cyber Coins Adventure](https://techflowminds.com/games/cyber-coins-adventure.html), [Bat Force Strike](https://techflowminds.com/games/bat-force-strike.html) | Players | Games by TechFlow Minds |
 
 Each product page is generated from `content.py` into `public/products/<slug>.html` (games: `public/games/`).
 
@@ -72,7 +72,7 @@ Keep every video under 25 MB (the site runs on Cloudflare, whose limit per file 
 | MedFlowERP | `assets/screens/medflowerp/` | yes (10, from the demo hospital) |
 | PharmacyFlow | `assets/screens/pharmacyflow/` | yes (12, from a demo medical store with a month of sample bills) |
 | Cyber Coins Adventure | `assets/screens/cyber-coins-adventure/` | yes (6) |
-| Bat Force Strikes | `assets/screens/bat-force-strikes/` | yes (6) |
+| Bat Force Strike | `assets/screens/bat-force-strike/` | yes (6) |
 
 A page without a `video` entry shows the video placeholder; set `"portrait": True` for an upright video. Run `python3 build.py` after any change.
 
@@ -118,4 +118,4 @@ Live at **https://techflowminds.com** (`www.techflowminds.com` redirects to it).
 ## Not done yet
 
 - Forms open WhatsApp (+92 345 3231545) with the visitor's message filled in; the site has no backend.
-- Bat Force Strikes has no video yet, so its page shows the placeholder.
+- Bat Force Strike has no video yet, so its page shows the placeholder.

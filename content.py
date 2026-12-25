@@ -519,7 +519,7 @@ GAMES = [
     },
     # Source: sabir1080/BatForceStrick (Godot 4.5 project; export presets for Windows, Android and Linux).
     {
-        "key": "game2", "video": None, "hero": "main-menu.webp", "slug": "bat-force-strikes", "name": "Bat Force Strikes",
+        "key": "game2", "video": None, "hero": "main-menu.webp", "slug": "bat-force-strike", "name": "Bat Force Strike",
         "built_by": ("Built by the TechFlow Minds game team with the Godot engine, on top of GDQuest's Godot 4 starter project.",
                      "ٹیک فلو مائنڈز کی گیم ٹیم نے گوڈو انجن سے، GDQuest کے گوڈو 4 اسٹارٹر پروجیکٹ کی بنیاد پر بنایا۔"),
         "status": ("Completed", "مکمل"),
@@ -548,5 +548,8 @@ GAMES = [
         ],
     },
 ]
+
+# Old page address -> new one (without ".html").
+MOVED_PAGES = {"games/bat-force-strikes": "games/bat-force-strike"}
 
 ALL_PRODUCT_NAMES = [p["name"] for p in PRODUCTS] + ["Custom Software"] + [g["name"] for g in GAMES]
