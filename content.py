@@ -522,7 +522,7 @@ GAMES = [
         "key": "game2", "video": None, "hero": "main-menu.webp", "slug": "bat-force-strikes", "name": "Bat Force Strikes",
         "built_by": ("Built by the TechFlow Minds game team with the Godot engine, on top of GDQuest's Godot 4 starter project.",
                      "ٹیک فلو مائنڈز کی گیم ٹیم نے گوڈو انجن سے، GDQuest کے گوڈو 4 اسٹارٹر پروجیکٹ کی بنیاد پر بنایا۔"),
-        "status": ("In development", "تیاری کے مراحل میں"),
+        "status": ("Completed", "مکمل"),
         "genre": ("3D shooter · Action", "3D شوٹر · ایکشن"),
         "title": ("Stop the swarm at its source.", "غول کو اس کی جڑ سے روکیں۔"),
         "lede": ("Bats pour out of spawners and chase you across the arena. Shoot them down, destroy the spawners and clear each level before your health runs out.",

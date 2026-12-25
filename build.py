@@ -671,7 +671,7 @@ def store_button(g):
     if st:
         return (f'<a class="btn btn-primary" href="{st["url"]}" target="_blank" rel="noopener">'
                 f'<span data-i18n="g.store">{html.escape(st["label"][0])}</span> <span class="arrow">↗</span></a>')
-    return '<a class="btn btn-primary" href="#contact"><span data-i18n="g.notify">Get updates</span> <span class="arrow">→</span></a>'
+    return '<a class="btn btn-primary" href="#contact"><span data-i18n="g.notify">Get the game</span> <span class="arrow">→</span></a>'
 
 
 def game_page(g, art):
@@ -696,15 +696,15 @@ def game_page(g, art):
     <div class="art-big">{hero_art}</div>
   </div>
 </section>'''
-    pg.ur["g.notify"] = "اپڈیٹس حاصل کریں"
+    pg.ur["g.notify"] = "گیم حاصل کریں"
     if g.get("store"):
         pg.ur["g.store"] = g["store"]["label"][1]
     contact = f'''<section id="contact">
   <div class="wrap contact-grid">
     <div class="sec-head" style="margin:0">
-      {pg.s("gc.eyebrow", ("Launch list", "لانچ لسٹ"), cls="eyebrow")}
-      {pg.s("gc.title", (("Hear about new levels.", "نئے لیولز کی خبر پائیں۔") if g.get("store") else ("Be the first to play.", "سب سے پہلے کھیلیں۔")), tag="h2")}
-      {pg.s("gc.sub", ("Leave your number and we will message you about downloads and updates.", "اپنا نمبر دیں، ڈاؤن لوڈ اور اپڈیٹس کے بارے میں ہم آپ کو پیغام بھیجیں گے۔"), tag="p")}
+      {pg.s("gc.eyebrow", (("Launch list", "لانچ لسٹ") if g.get("store") else ("Get the game", "گیم حاصل کریں")), cls="eyebrow")}
+      {pg.s("gc.title", (("Hear about new levels.", "نئے لیولز کی خبر پائیں۔") if g.get("store") else ("Want to play?", "کھیلنا چاہتے ہیں؟")), tag="h2")}
+      {pg.s("gc.sub", (("Leave your number and we will message you about downloads and updates.", "اپنا نمبر دیں، ڈاؤن لوڈ اور اپڈیٹس کے بارے میں ہم آپ کو پیغام بھیجیں گے۔") if g.get("store") else ("Leave your number and we will message you about how to get the game.", "اپنا نمبر دیں، گیم حاصل کرنے کا طریقہ ہم آپ کو پیغام میں بتائیں گے۔")), tag="p")}
       {reach(pg)}
     </div>
     {form_block(pg, f"<option selected>{g['name']}</option>")}
