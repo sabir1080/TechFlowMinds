@@ -217,7 +217,7 @@ PRODUCTS = [
     {
         "key": "edu", "video": {"file": "assets/video/eduflowerp.mp4", "poster": "assets/video/eduflowerp.jpg", "portrait": True,
                   "label": ("Full tour (Urdu, 2 minutes)", "مکمل تعارف (اردو، 2 منٹ)")},
-        "presenter": {"file": "assets/video/eduflowerp-presenter-ur.mp4", "poster": "assets/video/eduflowerp-presenter-ur.jpg", "tall": True,
+        "presenter": {"file": "assets/video/eduflowerp-presenter-ur-2.mp4", "poster": "assets/video/eduflowerp-presenter-ur-2.jpg", "tall": True,
                       "label": ("Meet the product with our presenter (Urdu, 48 seconds)", "پریزینٹر کے ساتھ مکمل تعارف (اردو، 48 سیکنڈ)")},
         "ad": {"file": "assets/video/eduflowerp-ad-40s-en.mp4", "poster": "assets/video/eduflowerp-ad-40s-en.jpg",
                "label": ("Quick look (English, 40 seconds)", "مختصر جھلک (انگریزی، 40 سیکنڈ)")},
