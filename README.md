@@ -58,7 +58,11 @@ Use `"shots_kind": "desktop"` for wide screens and `"phone"` for mobile screens.
 "video": {"file": "assets/video/pharmacyflow.mp4", "poster": "assets/video/pharmacyflow.jpg", "portrait": True, "label": ("English", "Urdu")},
 # a second, short upright video next to it (both then need a "label"):
 "ad": {"file": "assets/video/pharmacyflow-ad-40s-en.mp4", "poster": "assets/video/pharmacyflow-ad-40s-en.jpg", "label": ("English", "Urdu")},
+# a wide 16:9 video shown large above them:
+"presenter": {"file": "assets/video/medflowerp-presenter-ur.mp4", "poster": "assets/video/medflowerp-presenter-ur.jpg", "label": ("English", "Urdu")},
 ```
+
+Keep every video under 25 MB (the site runs on Cloudflare, whose limit per file is 25 MiB).
 
 | Page | Screenshot folder | Has screenshots |
 |---|---|---|

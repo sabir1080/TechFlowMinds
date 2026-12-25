@@ -290,6 +290,8 @@ PRODUCTS = [
                   "label": ("Full tour (Urdu, 2 minutes)", "مکمل تعارف (اردو، 2 منٹ)")},
         "ad": {"file": "assets/video/medflowerp-ad-40s-en.mp4", "poster": "assets/video/medflowerp-ad-40s-en.jpg",
                "label": ("Quick look (English, 40 seconds)", "مختصر جھلک (انگریزی، 40 سیکنڈ)")},
+        "presenter": {"file": "assets/video/medflowerp-presenter-ur.mp4", "poster": "assets/video/medflowerp-presenter-ur.jpg",
+                      "label": ("All features with our presenter (Urdu, 1 minute)", "پریزینٹر کے ساتھ تمام سہولیات (اردو، 1 منٹ)")},
         # Render services "medflowerp-web" / "medflowerp-api"; demo hospital from the seed.
         "demo": {"url": "https://medflowerp-web.onrender.com/login",
                  "login": ("Ask us on WhatsApp for a demo login.", "ڈیمو لاگ اِن کے لیے واٹس ایپ پر رابطہ کریں۔"),

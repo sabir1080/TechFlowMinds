@@ -418,6 +418,10 @@ def video_block(pg, p, r="../"):
       <figure><div class="video-frame video-portrait"><video controls preload="metadata" playsinline poster="{r}{ad["poster"]}"><source src="{r}{ad["file"]}" type="video/mp4"></video></div>{pg.s("v.ad", ad["label"], tag="figcaption")}</figure>
       <figure>{frames}{pg.s("v.main", v["label"], tag="figcaption")}</figure>
     </div>'''
+    top = p.get("presenter")  # a wide 16:9 video shown large above the others
+    if top:
+        frames = f'''<figure class="video-top"><div class="video-frame"><video controls preload="metadata" playsinline poster="{r}{top["poster"]}"><source src="{r}{top["file"]}" type="video/mp4"></video></div>{pg.s("v.top", top["label"], tag="figcaption")}</figure>
+    {frames}'''
     return f'''<section id="video">
   <div class="wrap">
     <div class="sec-head">
