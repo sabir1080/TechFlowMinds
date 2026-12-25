@@ -44,6 +44,8 @@ PRODUCTS = [
     {
         "key": "trade", "video": {"file": "assets/video/tradeflowerp.mp4", "poster": "assets/video/tradeflowerp.jpg", "portrait": True,
                   "label": ("Full tour (Urdu, 2 minutes)", "مکمل تعارف (اردو، 2 منٹ)")},
+        "presenter": {"file": "assets/video/tradeflowerp-presenter-ur.mp4", "poster": "assets/video/tradeflowerp-presenter-ur.jpg", "tall": True,
+                      "label": ("Meet the product with our presenter (Urdu, 1 minute)", "پریزینٹر کے ساتھ مکمل تعارف (اردو، 1 منٹ)")},
         "ad": {"file": "assets/video/tradeflowerp-ad-40s-en.mp4", "poster": "assets/video/tradeflowerp-ad-40s-en.jpg",
                "label": ("Quick look (English, 40 seconds)", "مختصر جھلک (انگریزی، 40 سیکنڈ)")},
         # Render service "tradeflow_demo"; its README keeps the login private.
@@ -127,6 +129,8 @@ PRODUCTS = [
     {
         "key": "rest", "video": {"file": "assets/video/restauranterp.mp4", "poster": "assets/video/restauranterp.jpg", "portrait": True,
                   "label": ("Full tour (Urdu, 2 minutes)", "مکمل تعارف (اردو، 2 منٹ)")},
+        "presenter": {"file": "assets/video/restauranterp-presenter-ur.mp4", "poster": "assets/video/restauranterp-presenter-ur.jpg", "tall": True,
+                      "label": ("Meet the product with our presenter (Urdu, 45 seconds)", "پریزینٹر کے ساتھ مکمل تعارف (اردو، 45 سیکنڈ)")},
         "ad": {"file": "assets/video/restauranterp-ad-40s-en.mp4", "poster": "assets/video/restauranterp-ad-40s-en.jpg",
                "label": ("Quick look (English, 40 seconds)", "مختصر جھلک (انگریزی، 40 سیکنڈ)")}, "slug": "restauranterp", "name": "RestaurantERP", "status": "live",
         "tag": ("Restaurants & food businesses", "ریسٹورنٹ اور فوڈ بزنس"),
@@ -377,6 +381,8 @@ PRODUCTS = [
         "key": "pharm", "slug": "pharmacyflow", "name": "PharmacyFlow", "status": "live",
         "video": {"file": "assets/video/pharmacyflow.mp4", "poster": "assets/video/pharmacyflow.jpg", "portrait": True,
                   "label": ("Full tour (Urdu, 2 minutes)", "مکمل تعارف (اردو، 2 منٹ)")},
+        "presenter": {"file": "assets/video/pharmacyflow-presenter-ur.mp4", "poster": "assets/video/pharmacyflow-presenter-ur.jpg", "tall": True,
+                      "label": ("Meet the product with our presenter (Urdu, 1 minute)", "پریزینٹر کے ساتھ مکمل تعارف (اردو، 1 منٹ)")},
         "ad": {"file": "assets/video/pharmacyflow-ad-40s-en.mp4", "poster": "assets/video/pharmacyflow-ad-40s-en.jpg",
                "label": ("Quick look (English, 40 seconds)", "مختصر جھلک (انگریزی، 40 سیکنڈ)")},
         "tag": ("Pharmacies & medical stores", "فارمیسی اور میڈیکل اسٹور"),

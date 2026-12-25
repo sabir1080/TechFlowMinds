@@ -350,6 +350,8 @@ html[dir="rtl"] .ideaflow b{font-family:var(--f-urdu)}
 .video-frame.video-portrait{max-width:480px;margin-inline:auto}
 .video-frame.video-portrait video{aspect-ratio:4/5}
 .video-top{margin:0 auto 44px;max-width:960px}
+.video-frame.video-tall{max-width:400px;margin-inline:auto}
+.video-frame.video-tall video{aspect-ratio:9/16}
 .video-top figcaption{margin-top:14px;text-align:center;font-weight:600}
 .video-pair{display:grid;grid-template-columns:1fr 1fr;gap:32px;max-width:900px;margin-inline:auto}
 .video-pair figure{margin:0;min-width:0}
