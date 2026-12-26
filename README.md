@@ -102,6 +102,7 @@ python3 build.py        # Python 3.8+, no dependencies
 
 Open `public/index.html` in a browser to preview.
 
+Each product's `seo` in `content.py` is its Google title (60 letters at most) and description (155 at most).
 The build also writes `sitemap.xml` (every page except the "moved" ones) and `robots.txt`, and gives each page a
 `canonical` address, so a new page reaches Google's list by itself.
 

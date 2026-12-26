@@ -599,7 +599,8 @@ def product_page(p):
         contact_block(pg, p["name"], p.get("trial", 0)),
         others_block(pg, p["slug"]),
     ] if part)
-    return layout(r, f'{p["name"]} | {SITE}', p["lede"][0], body, pg.ur, f'pa-{p["key"]}', nav_cta)
+    title, desc = p["seo"]  # what people type into Google, then the product name
+    return layout(r, title, desc, body, pg.ur, f'pa-{p["key"]}', nav_cta)
 
 
 def custom_page():
