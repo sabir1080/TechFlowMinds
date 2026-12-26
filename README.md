@@ -102,6 +102,9 @@ python3 build.py        # Python 3.8+, no dependencies
 
 Open `public/index.html` in a browser to preview.
 
+The build also writes `sitemap.xml` (every page except the "moved" ones) and `robots.txt`, and gives each page a
+`canonical` address, so a new page reaches Google's list by itself.
+
 ## Downloads (strengths and technical sheets)
 
 Each product page shows a Downloads section when these files exist in `assets/docs/<slug>/`, each as `.pdf`, `.png`

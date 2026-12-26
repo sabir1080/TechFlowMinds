@@ -15,6 +15,7 @@ import content as C
 ROOT = Path(__file__).parent
 OUT = ROOT / "public"
 SITE = "TechFlow Minds"
+SITE_URL = "https://techflowminds.com"
 
 ICONS = {
     "trade": '<path d="M3 7h13l-3-3M21 17H8l3 3"/>',
@@ -727,6 +728,24 @@ def set_topic(t):
     TOPIC = t
 
 
+def for_search_engines():
+    """Give every page its one official address, and write sitemap.xml and robots.txt.
+
+    Runs before the "moved" pages are written, so those stay out of the sitemap.
+    """
+    urls = []
+    for f in sorted(OUT.rglob("*.html"), key=lambda f: (f.name != "index.html", f.parent.name != "products", f.name)):
+        path = f.relative_to(OUT).as_posix()
+        url = f"{SITE_URL}/" if path == "index.html" else f"{SITE_URL}/{path}"
+        urls.append(url)
+        tags = f'<link rel="canonical" href="{url}">\n<meta property="og:url" content="{url}">\n</head>'
+        f.write_text(f.read_text().replace("</head>", tags, 1))
+    (OUT / "sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + "".join(f"  <url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n")
+    (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n")
+
+
 def main():
     if OUT.exists():
         shutil.rmtree(OUT)
@@ -756,6 +775,7 @@ def main():
         art = m.group(1) if m else ""
         set_topic(g["name"])
         (OUT / "games" / f'{g["slug"]}.html').write_text(game_page(g, art))
+    for_search_engines()
     # A small page at each old address sends visitors on, so links shared earlier keep working.
     for old, new in C.MOVED_PAGES.items():
         (OUT / f"{old}.html").write_text(
