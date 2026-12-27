@@ -42,11 +42,11 @@ PRODUCTS = [
     # Source: sabir1080/tradeflow-erp-saas README (features implemented in code) and the
     # screenshots from sabir1080/TradeFlow-website.
     {
-        "key": "trade", "video": {"file": "assets/video/tradeflowerp-2.mp4", "poster": "assets/video/tradeflowerp-2.jpg", "portrait": True,
+        "key": "trade", "video": {"youtube": "O7RilPw3-bo", "poster": "assets/video/tradeflowerp-2.jpg", "portrait": True,
                   "label": ("Full tour (Urdu, 2 minutes)", "مکمل تعارف (اردو، 2 منٹ)")},
-        "presenter": {"file": "assets/video/tradeflowerp-presenter-ur.mp4", "poster": "assets/video/tradeflowerp-presenter-ur.jpg", "tall": True,
+        "presenter": {"youtube": "64fr_Cm4UMM", "poster": "assets/video/tradeflowerp-presenter-ur.jpg", "tall": True,
                       "label": ("Meet the product with our presenter (Urdu, 1 minute)", "پریزینٹر کے ساتھ مکمل تعارف (اردو، 1 منٹ)")},
-        "ad": {"file": "assets/video/tradeflowerp-ad-40s-en-2.mp4", "poster": "assets/video/tradeflowerp-ad-40s-en-2.jpg",
+        "ad": {"youtube": "uLQH_64hMLU", "poster": "assets/video/tradeflowerp-ad-40s-en-2.jpg",
                "label": ("Quick look (English, 40 seconds)", "مختصر جھلک (انگریزی، 40 سیکنڈ)")},
         # The owner replaced the live demo with a 14-day free trial on 2026-12-25.
         "trial": 14, "slug": "tradeflowerp",
@@ -128,11 +128,11 @@ PRODUCTS = [
     },
     # Source: sabir1080/RestaurantERP README phases 1-10 (all marked done) and docs/USER_GUIDE.md.
     {
-        "key": "rest", "video": {"file": "assets/video/restauranterp.mp4", "poster": "assets/video/restauranterp.jpg", "portrait": True,
+        "key": "rest", "video": {"youtube": "PDXJ4WximkM", "poster": "assets/video/restauranterp.jpg", "portrait": True,
                   "label": ("Full tour (Urdu, 2 minutes)", "مکمل تعارف (اردو، 2 منٹ)")},
         "presenter": {"youtube": "HSrQsrRMIRk", "poster": "assets/video/restauranterp-presenter-ur.jpg", "tall": True,
                       "label": ("Meet the product with our presenter (Urdu, 45 seconds)", "پریزینٹر کے ساتھ مکمل تعارف (اردو، 45 سیکنڈ)")},
-        "ad": {"file": "assets/video/restauranterp-ad-40s-en.mp4", "poster": "assets/video/restauranterp-ad-40s-en.jpg",
+        "ad": {"youtube": "0tzzF3fupuM", "poster": "assets/video/restauranterp-ad-40s-en.jpg",
                "label": ("Quick look (English, 40 seconds)", "مختصر جھلک (انگریزی، 40 سیکنڈ)")}, "slug": "restauranterp",
         "seo": ("Restaurant POS Software in Pakistan | RestaurantERP",
                 "Restaurant POS and billing software for Pakistan: kitchen screens, recipe stock, delivery, Foodpanda and FBR invoices. 14-day free trial."),
