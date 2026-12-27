@@ -410,14 +410,25 @@ PLAY = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d=
 PIC = svg_icon("design")
 
 
+def player(p, v, r):
+    """One video. A YouTube video with a poster loads its player only when clicked (see main.js)."""
+    if v.get("youtube"):
+        name = html.escape(p["name"])
+        if not v.get("poster"):
+            return (f'<iframe src="https://www.youtube-nocookie.com/embed/{v["youtube"]}" title="{name} video" '
+                    'loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>')
+        return (f'<a class="yt" href="https://www.youtube.com/watch?v={v["youtube"]}" data-yt="{v["youtube"]}" '
+                f'target="_blank" rel="noopener" aria-label="Play {name} video"><img src="{r}{v["poster"]}" alt="" loading="lazy">'
+                f'<span class="yt-play">{PLAY}</span></a>')
+    poster = f' poster="{r}{v["poster"]}"' if v.get("poster") else ""
+    preload = "none" if poster else "metadata"
+    return f'<video controls preload="{preload}" playsinline{poster}><source src="{r}{v["file"]}" type="video/mp4"></video>'
+
+
 def video_block(pg, p, r="../"):
     v = p.get("video")
-    if v and v.get("file"):
-        poster = f' poster="{r}{v["poster"]}"' if v.get("poster") else ""
-        media = f'<video controls preload="metadata" playsinline{poster}><source src="{r}{v["file"]}" type="video/mp4"></video>'
-    elif v and v.get("youtube"):
-        media = (f'<iframe src="https://www.youtube-nocookie.com/embed/{v["youtube"]}" title="{html.escape(p["name"])} video" '
-                 'loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>')
+    if v and (v.get("file") or v.get("youtube")):
+        media = player(p, v, r)
     else:
         media = (f'<div class="ph ph-video"><span class="ph-icon">{PLAY}</span>'
                  f'{pg.s("ph.video", ("Video coming soon", "ویڈیو جلد آ رہی ہے"), tag="b")}'
@@ -427,13 +438,13 @@ def video_block(pg, p, r="../"):
     ad = p.get("ad")  # a second, short upright video shown next to the main one
     if ad:
         frames = f'''<div class="video-pair">
-      <figure><div class="video-frame video-portrait"><video controls preload="metadata" playsinline poster="{r}{ad["poster"]}"><source src="{r}{ad["file"]}" type="video/mp4"></video></div>{pg.s("v.ad", ad["label"], tag="figcaption")}</figure>
+      <figure><div class="video-frame video-portrait">{player(p, ad, r)}</div>{pg.s("v.ad", ad["label"], tag="figcaption")}</figure>
       <figure>{frames}{pg.s("v.main", v["label"], tag="figcaption")}</figure>
     </div>'''
     top = p.get("presenter")  # shown large above the others; "tall" for an upright 9:16 video
     if top:
         tall = " video-tall" if top.get("tall") else ""
-        frames = f'''<figure class="video-top"><div class="video-frame{tall}"><video controls preload="metadata" playsinline poster="{r}{top["poster"]}"><source src="{r}{top["file"]}" type="video/mp4"></video></div>{pg.s("v.top", top["label"], tag="figcaption")}</figure>
+        frames = f'''<figure class="video-top"><div class="video-frame{tall}">{player(p, top, r)}</div>{pg.s("v.top", top["label"], tag="figcaption")}</figure>
     {frames}'''
     return f'''<section id="video">
   <div class="wrap">

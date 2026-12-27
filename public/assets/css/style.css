@@ -346,12 +346,17 @@ html[dir="rtl"] .ideaflow b{font-family:var(--f-urdu)}
 .ph-icon svg{width:22px;height:22px}
 .video-frame{max-width:960px;border-radius:18px;overflow:hidden;background:var(--surface);box-shadow:0 30px 70px -40px rgba(0,0,0,.5)}
 .video-frame video,.video-frame iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:#000}
+.video-frame .yt{display:block;position:relative;aspect-ratio:16/9;background:#000}
+.yt img{display:block;width:100%;height:100%;object-fit:cover}
+.yt-play{position:absolute;inset:0;margin:auto;width:72px;height:72px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.65);color:#fff;transition:transform .2s}
+.yt:hover .yt-play,.yt:focus-visible .yt-play{transform:scale(1.08)}
+.yt-play svg{width:34px;height:34px}
 .video-frame .ph{border-radius:18px;padding:32px}
 .video-frame.video-portrait{max-width:480px;margin-inline:auto}
-.video-frame.video-portrait video{aspect-ratio:4/5}
+.video-frame.video-portrait video,.video-frame.video-portrait iframe,.video-frame.video-portrait .yt{aspect-ratio:4/5}
 .video-top{margin:0 auto 44px;max-width:960px}
 .video-frame.video-tall{max-width:400px;margin-inline:auto}
-.video-frame.video-tall video{aspect-ratio:9/16}
+.video-frame.video-tall video,.video-frame.video-tall iframe,.video-frame.video-tall .yt{aspect-ratio:9/16}
 .video-top figcaption{margin-top:14px;text-align:center;font-weight:600}
 .video-pair{display:grid;grid-template-columns:1fr 1fr;gap:32px;max-width:900px;margin-inline:auto}
 .video-pair figure{margin:0;min-width:0}

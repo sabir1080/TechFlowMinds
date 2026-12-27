@@ -130,7 +130,7 @@ PRODUCTS = [
     {
         "key": "rest", "video": {"file": "assets/video/restauranterp.mp4", "poster": "assets/video/restauranterp.jpg", "portrait": True,
                   "label": ("Full tour (Urdu, 2 minutes)", "مکمل تعارف (اردو، 2 منٹ)")},
-        "presenter": {"file": "assets/video/restauranterp-presenter-ur.mp4", "poster": "assets/video/restauranterp-presenter-ur.jpg", "tall": True,
+        "presenter": {"youtube": "HSrQsrRMIRk", "poster": "assets/video/restauranterp-presenter-ur.jpg", "tall": True,
                       "label": ("Meet the product with our presenter (Urdu, 45 seconds)", "پریزینٹر کے ساتھ مکمل تعارف (اردو، 45 سیکنڈ)")},
         "ad": {"file": "assets/video/restauranterp-ad-40s-en.mp4", "poster": "assets/video/restauranterp-ad-40s-en.jpg",
                "label": ("Quick look (English, 40 seconds)", "مختصر جھلک (انگریزی، 40 سیکنڈ)")}, "slug": "restauranterp",
@@ -219,11 +219,11 @@ PRODUCTS = [
     },
     # Source: sabir1080/SchoolMS README (roadmap items marked done) and its manual screenshots.
     {
-        "key": "edu", "video": {"file": "assets/video/eduflowerp.mp4", "poster": "assets/video/eduflowerp.jpg", "portrait": True,
+        "key": "edu", "video": {"youtube": "YF5V2SASHwo", "poster": "assets/video/eduflowerp.jpg", "portrait": True,
                   "label": ("Full tour (Urdu, 2 minutes)", "مکمل تعارف (اردو، 2 منٹ)")},
-        "presenter": {"file": "assets/video/eduflowerp-presenter-ur-2.mp4", "poster": "assets/video/eduflowerp-presenter-ur-2.jpg", "tall": True,
+        "presenter": {"youtube": "Vk2oqZK6iCo", "poster": "assets/video/eduflowerp-presenter-ur-2.jpg", "tall": True,
                       "label": ("Meet the product with our presenter (Urdu, 48 seconds)", "پریزینٹر کے ساتھ مکمل تعارف (اردو، 48 سیکنڈ)")},
-        "ad": {"file": "assets/video/eduflowerp-ad-40s-en.mp4", "poster": "assets/video/eduflowerp-ad-40s-en.jpg",
+        "ad": {"youtube": "NjrQYYiosXs", "poster": "assets/video/eduflowerp-ad-40s-en.jpg",
                "label": ("Quick look (English, 40 seconds)", "مختصر جھلک (انگریزی، 40 سیکنڈ)")},
         # Render static site "schoolms-web"; demo institute from SchoolMS seed_demo.
         "demo": {"url": "https://schoolms-web-vzpe.onrender.com/login/?code=demo",
@@ -299,11 +299,11 @@ PRODUCTS = [
     # Source: sabir1080/MedFlowERP README ("What's inside") and its seed demo hospital; screenshots
     # captured from MedFlowERP running locally with that demo data plus sample patients, tokens and bills.
     {
-        "key": "med", "video": {"file": "assets/video/medflowerp.mp4", "poster": "assets/video/medflowerp.jpg", "portrait": True,
+        "key": "med", "video": {"youtube": "QM82mFUZvm4", "poster": "assets/video/medflowerp.jpg", "portrait": True,
                   "label": ("Full tour (Urdu, 2 minutes)", "مکمل تعارف (اردو، 2 منٹ)")},
-        "ad": {"file": "assets/video/medflowerp-ad-40s-en.mp4", "poster": "assets/video/medflowerp-ad-40s-en.jpg",
+        "ad": {"youtube": "XM2P_dS-AU0", "poster": "assets/video/medflowerp-ad-40s-en.jpg",
                "label": ("Quick look (English, 40 seconds)", "مختصر جھلک (انگریزی، 40 سیکنڈ)")},
-        "presenter": {"file": "assets/video/medflowerp-presenter-ur-2.mp4", "poster": "assets/video/medflowerp-presenter-ur-2.jpg", "tall": True,
+        "presenter": {"youtube": "oO6ewOYn-Q8", "poster": "assets/video/medflowerp-presenter-ur-2.jpg", "tall": True,
                       "label": ("All features with our presenter (Urdu, 1 minute)", "پریزینٹر کے ساتھ تمام سہولیات (اردو، 1 منٹ)")},
         # Render services "medflowerp-web" / "medflowerp-api"; demo hospital from the seed.
         "demo": {"url": "https://medflowerp-web.onrender.com/login",
@@ -394,11 +394,11 @@ PRODUCTS = [
         "seo": ("Medical Store Software in Pakistan | PharmacyFlow",
                 "Pharmacy and medical store software for billing, stock, expiry and udhaar, with 21,000+ DRAP medicines. Runs on Android too. From Rs 1,499 a month."),
         "name": "PharmacyFlow", "status": "live",
-        "video": {"file": "assets/video/pharmacyflow.mp4", "poster": "assets/video/pharmacyflow.jpg", "portrait": True,
+        "video": {"youtube": "t6bStR7VTKI", "poster": "assets/video/pharmacyflow.jpg", "portrait": True,
                   "label": ("Full tour (Urdu, 2 minutes)", "مکمل تعارف (اردو، 2 منٹ)")},
-        "presenter": {"file": "assets/video/pharmacyflow-presenter-ur.mp4", "poster": "assets/video/pharmacyflow-presenter-ur.jpg", "tall": True,
+        "presenter": {"youtube": "OidwraMVEOE", "poster": "assets/video/pharmacyflow-presenter-ur.jpg", "tall": True,
                       "label": ("Meet the product with our presenter (Urdu, 1 minute)", "پریزینٹر کے ساتھ مکمل تعارف (اردو، 1 منٹ)")},
-        "ad": {"file": "assets/video/pharmacyflow-ad-40s-en.mp4", "poster": "assets/video/pharmacyflow-ad-40s-en.jpg",
+        "ad": {"youtube": "UHRI86cyp4A", "poster": "assets/video/pharmacyflow-ad-40s-en.jpg",
                "label": ("Quick look (English, 40 seconds)", "مختصر جھلک (انگریزی، 40 سیکنڈ)")},
         "tag": ("Pharmacies & medical stores", "فارمیسی اور میڈیکل اسٹور"),
         "title": ("Billing, stock, expiry and udhaar for your medical store.", "میڈیکل اسٹور کی بلنگ، اسٹاک، ایکسپائری اور اُدھار، ایک جگہ۔"),

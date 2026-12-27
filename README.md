@@ -53,7 +53,7 @@ Use `"shots_kind": "desktop"` for wide screens and `"phone"` for mobile screens.
 ```python
 "video": {"file": "assets/video/restauranterp.mp4", "poster": "assets/video/restauranterp.jpg"},
 # or
-"video": {"youtube": "VIDEO_ID"},
+"video": {"youtube": "VIDEO_ID", "poster": "assets/video/restauranterp.jpg"},
 # upright (4:5) video:
 "video": {"file": "assets/video/pharmacyflow.mp4", "poster": "assets/video/pharmacyflow.jpg", "portrait": True, "label": ("English", "Urdu")},
 # a second, short upright video next to it (both then need a "label"):
@@ -62,7 +62,8 @@ Use `"shots_kind": "desktop"` for wide screens and `"phone"` for mobile screens.
 "presenter": {"file": "assets/video/medflowerp-presenter-ur-2.mp4", "poster": "assets/video/medflowerp-presenter-ur-2.jpg", "tall": True, "label": ("English", "Urdu")},
 ```
 
-Keep every video under 25 MB (the site runs on Cloudflare, whose limit per file is 25 MiB).
+Prefer YouTube: it works for `video`, `ad` and `presenter`, and keeps video traffic off the site's hosting.
+Keep every video file under 25 MB (the site runs on Cloudflare, whose limit per file is 25 MiB).
 
 | Page | Screenshot folder | Has screenshots |
 |---|---|---|

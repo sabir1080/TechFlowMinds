@@ -144,3 +144,29 @@ document.addEventListener("play", function (e) {
     if (m !== e.target && !m.paused) m.pause();
   });
 }, true);
+
+/* YouTube videos: swap the poster for the player on click. Starting any video puts the other players back to posters. */
+(function () {
+  var open = null; // {frame, link} of the YouTube player on the page
+  function close() {
+    if (open) { open.frame.replaceWith(open.link); open = null; }
+  }
+  document.querySelectorAll("a[data-yt]").forEach(function (link) {
+    link.addEventListener("click", function (e) {
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+      close();
+      document.querySelectorAll("video, audio").forEach(function (m) { m.pause(); });
+      var frame = document.createElement("iframe");
+      frame.title = link.getAttribute("aria-label");
+      frame.allow = "autoplay; encrypted-media; fullscreen; picture-in-picture";
+      frame.allowFullscreen = true;
+      frame.referrerPolicy = "strict-origin-when-cross-origin";
+      frame.src = "https://www.youtube-nocookie.com/embed/" + link.dataset.yt + "?autoplay=1&playsinline=1&rel=0";
+      link.replaceWith(frame);
+      open = { frame: frame, link: link };
+      frame.focus();
+    });
+  });
+  document.addEventListener("play", close, true);
+})();
