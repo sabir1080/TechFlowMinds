@@ -2,7 +2,7 @@
 
 Company website and product showcase for **TechFlow Minds**.
 
-Live: **https://techflowminds.com** · WhatsApp [0345 323 1545](https://wa.me/923453231545) · techflowminds@gmail.com
+Live: **https://techflowminds.com** · WhatsApp [0345 323 1545](https://wa.me/923453231545) · techflowminds@gmail.com · [Facebook](https://www.facebook.com/1178258532042143) · [YouTube](https://www.youtube.com/@TechFlowMinds1)
 
 ## Products
 

@@ -89,6 +89,30 @@ def header(r, cta=""):
 WA_ICON = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>')
 
 
+SOCIAL_ICONS = {
+    "facebook": '<path fill="currentColor" d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.2c-1.2 0-1.6.8-1.6 1.6V12h2.7l-.4 2.9h-2.3v7A10 10 0 0 0 22 12z"/>',
+    "youtube": '<path fill="currentColor" d="M22.5 7.2a2.8 2.8 0 0 0-2-2C18.8 4.7 12 4.7 12 4.7s-6.8 0-8.5.5a2.8 2.8 0 0 0-2 2A29 29 0 0 0 1 12a29 29 0 0 0 .5 4.8 2.8 2.8 0 0 0 2 2c1.7.5 8.5.5 8.5.5s6.8 0 8.5-.5a2.8 2.8 0 0 0 2-2A29 29 0 0 0 23 12a29 29 0 0 0-.5-4.8zM9.8 15.2V8.8l5.7 3.2z"/>',
+}
+
+
+def social_links():
+    links = "".join(
+        f'<a href="{url}" target="_blank" rel="noopener" aria-label="TechFlow Minds on {name}" title="{name}">'
+        f'<svg viewBox="0 0 24 24" aria-hidden="true">{SOCIAL_ICONS[key]}</svg></a>'
+        for key, name, url in C.SOCIAL
+    )
+    return f'<div class="foot-social">{links}</div>'
+
+
+def org_json():
+    """Structured data that ties the website to its official social pages."""
+    return json.dumps({
+        "@context": "https://schema.org", "@type": "Organization", "name": SITE, "url": SITE_URL + "/",
+        "logo": SITE_URL + "/assets/img/icon-512.png", "email": C.CONTACT["email"],
+        "telephone": C.CONTACT["whatsapp"], "sameAs": [url for _, _, url in C.SOCIAL],
+    }, ensure_ascii=False)
+
+
 def footer(r):
     return f'''<footer>
   <div class="wrap">
@@ -99,6 +123,7 @@ def footer(r):
       <a {wa_attrs()} target="_blank" rel="noopener"><span data-i18n="c.wa">WhatsApp</span> <span class="latin">{C.CONTACT["whatsapp"]}</span></a>
       <a href="{tel_url()}"><span data-i18n="c.call">Call</span> <span class="latin">{C.CONTACT["whatsapp"]}</span></a>
     </div>
+    {social_links()}
     <span data-i18n="foot">© 2026 TechFlow Minds. All rights reserved.</span>
   </div>
 </footer>'''
@@ -130,6 +155,7 @@ def layout(r, title, desc, body, ur, page_class="", nav_cta=""):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@500&family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="{r}assets/css/style.css">
+<script type="application/ld+json">{org_json()}</script>
 </head>
 <body class="{page_class}">
 {header(r, nav_cta)}

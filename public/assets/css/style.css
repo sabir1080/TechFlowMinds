@@ -378,6 +378,10 @@ html[dir="rtl"] h1.latin,html[dir="rtl"] h3.latin{line-height:1.08;letter-spacin
 .foot-contact{display:flex;flex-wrap:wrap;gap:6px 18px}
 .foot-contact a{color:var(--hero-ink);text-decoration:none}
 .foot-contact a:hover{color:#2CC4B5}
+.foot-social{display:flex;gap:10px}
+.foot-social a{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.08);color:var(--hero-ink)}
+.foot-social a:hover{color:#2CC4B5}
+.foot-social svg{width:22px;height:22px}
 .wa-float{position:fixed;z-index:40;inset-inline-end:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:8px;padding:12px 16px;border-radius:999px;background:#1FA855;color:#fff;font-weight:700;font-size:14.5px;text-decoration:none;box-shadow:0 12px 30px -10px rgba(0,0,0,.45);transition:transform .2s}
 .wa-float:hover{transform:translateY(-3px)}
 .wa-float svg{width:24px;height:24px;flex:none}

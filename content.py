@@ -38,6 +38,12 @@ STEPS = [
 # Public contact details, from the TradeFlowERP configuration defaults and the TradeFlow website.
 CONTACT = {"email": "techflowminds@gmail.com", "whatsapp": "+92 345 3231545", "wa_link": "https://wa.me/923453231545"}
 
+# Official social pages: footer icons on every page, and "sameAs" in the structured data for search engines.
+SOCIAL = [
+    ("facebook", "Facebook", "https://www.facebook.com/1178258532042143"),
+    ("youtube", "YouTube", "https://www.youtube.com/@TechFlowMinds1"),
+]
+
 PRODUCTS = [
     # Source: sabir1080/tradeflow-erp-saas README (features implemented in code) and the
     # screenshots from sabir1080/TradeFlow-website.
